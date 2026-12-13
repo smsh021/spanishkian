@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ef4444">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>¡Hola Kian! | اپلیکیشن آموزش اسپانیایی</title>
+    
+    <!-- فونت فارسی وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Tahoma', 'Arial', 'sans-serif'],
+                    },
+                    animation: {
+                        'pop': 'pop 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pop: {
+                            '0%': { transform: 'scale(0.88)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-5px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(5px, 0, 0)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-4px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif;
+            background: #f1f5f9;
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+
+        /* شبیه‌سازی کانتینر اپلیکیشن موبایل در نمایشگرهای بزرگ */
+        .app-shell {
+            max-width: 680px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #fffbeb 0%, #f0f9ff 55%, #fff1f2 100%);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            padding-bottom: 88px; /* فضا برای نوار ناوبری پایین */
+        }
+
+        /* دکمه‌های سه‌بعدی حس لمسی اندروید */
+        .btn-3d {
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+        }
+
+        /* اسکرول افقی بدون اسکرول‌بار */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* کاغذ رنگی جشن */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            animation: fall linear forwards;
+            z-index: 100;
+            pointer-events: none;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* حباب چت مکالمه */
+        .chat-bubble-left {
+            border-radius: 20px 20px 20px 4px;
+        }
+        .chat-bubble-right {
+            border-radius: 20px 20px 4px 20px;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="app-shell">
+
+        <!-- ================================================= -->
+        <!-- نوار بالای اپلیکیشن (Android App Bar)             -->
+        <!-- ================================================= -->
+        <header class="sticky top-0 z-40 bg-gradient-to-l from-red-600 via-red-500 to-amber-500 text-white shadow-lg rounded-b-3xl px-4 pt-3 pb-3">
+            <div class="flex items-center justify-between gap-2">
+                <!-- آواتار و سطح کاربر -->
+                <div class="flex items-center gap-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md border-2 border-amber-200 flex items-center justify-center text-2xl shadow-inner">
+                        🦁
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="headerUserName" class="font-black text-base sm:text-lg">سلام کیان!</span>
+                            <span id="headerLevelBadge" class="bg-amber-300 text-amber-950 text-[11px] font-black px-2 py-0.5 rounded-full shadow-sm">
+                                سطح ۱
+                            </span>
+                        </div>
+                        <div class="text-[11px] text-amber-100 font-bold flex items-center gap-2">
+                            <span id="headerXpText">۰ XP</span>
+                            <span>•</span>
+                            <span id="headerStreakText">🔥 ۱ روز</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دکمه‌های سریع هدر: راهنمای نصب APK/PWA و قطع/وصل صدا -->
+                <div class="flex items-center gap-2">
+                    <button onclick="openInstallModal()" class="bg-white/20 hover:bg-white/30 active:scale-95 transition px-2.5 py-1.5 rounded-xl text-xs font-black flex items-center gap-1 border border-white/30" title="نصب روی گوشی اندروید">
+                        <span>📲</span>
+                        <span>نصب اپ</span>
+                    </button>
+                    <button id="sfxBtn" onclick="toggleSfx()" class="w-9 h-9 bg-white/20 hover:bg-white/30 active:scale-95 transition rounded-xl flex items-center justify-center text-base border border-white/30">
+                        🔊
+                    </button>
+                </div>
+            </div>
+
+            <!-- نوار پیشرفت XP سطح -->
+            <div class="mt-2.5">
+                <div class="w-full h-2 bg-black/20 rounded-full overflow-hidden">
+                    <div id="headerXpBar" class="h-full bg-amber-300 transition-all duration-500 rounded-full" style="width: 5%"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- بنر راهنمای صدا در صورت نیاز -->
+        <div id="ttsWarning" class="hidden mx-4 mt-3 bg-amber-100 border-2 border-amber-400 text-amber-900 p-3 rounded-2xl text-xs font-bold">
+            ℹ️ تلفظ فارسی زیر همه کلمات نوشته شده است. برای شنیدن صدای اسپانیایی مطمئن شو صدای گوشی زیاد است!
+        </div>
+
+        <!-- ================================================= -->
+        <!-- محتوای صفحات اپلیکیشن                            -->
+        <!-- ================================================= -->
+        <main class="px-3.5 pt-4">
+
+            <!-- ************************************************* -->
+            <!-- تب ۱: درس‌ها (Lessons - ۱۰ دسته‌بندی کامل)        -->
+            <!-- ************************************************* -->
+            <section id="view-lessons" class="space-y-4 animate-pop">
+                
+                <!-- نوار جستجوی سریع در کلمات -->
+                <div class="relative">
+                    <input type="text" id="wordSearchInput" oninput="handleWordSearch()" placeholder="🔍 جستجوی کلمه به فارسی یا اسپانیایی (مثلاً: مدرسه، آب، Hola)..." class="w-full bg-white border-2 border-sky-200 focus:border-sky-500 rounded-2xl py-2.5 px-4 text-sm font-bold text-slate-700 outline-none shadow-sm">
+                    <button id="clearSearchBtn" onclick="clearWordSearch()" class="hidden absolute left-3 top-2.5 text-slate-400 hover:text-rose-500 font-black text-sm">✖</button>
+                </div>
+
+                <!-- نوار انتخاب دسته‌بندی‌های ۱۰ گانه (اسکرول افقی + شبکه) -->
+                <div id="categoriesBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- دکمه‌های ۱۰ دسته با جاوااسکریپت ساخته می‌شوند -->
+                </div>
+
+                <!-- بنر اطلاعات دسته فعال -->
+                <div id="lessonCategoryBanner" class="bg-gradient-to-l from-sky-500 to-indigo-600 text-white rounded-3xl p-4 shadow-md flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span id="lessonCatEmoji" class="text-3xl sm:text-4xl bg-white/20 p-2.5 rounded-2xl">👋</span>
+                        <div>
+                            <h2 id="lessonCatTitle" class="text-lg sm:text-xl font-black">سلام و احوالپرسی</h2>
+                            <p id="lessonCatDesc" class="text-xs text-sky-100 font-semibold mt-0.5">عبارت‌های مودبانه روزمره در اسپانیا</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-2xl text-center shrink-0">
+                        <div class="text-[10px] font-bold text-sky-100">یادگرفته</div>
+                        <div id="lessonCatStats" class="text-sm font-black">۰ / ۱۵</div>
+                    </div>
+                </div>
+
+                <!-- لیست کارت‌های آموزشی با مثال کاربردی و تیک یادگیری -->
+                <div id="lessonCardsContainer" class="space-y-3">
+                    <!-- کارت‌ها اینجا رندر می‌شوند -->
+                </div>
+            </section>
+
+            <!-- ************************************************* -->
+            <!-- تب ۲: مکالمه (Conversations - ۴ مکالمه واقعی)    -->
+            <!-- ************************************************* -->
+            <section id="view-conversations" class="hidden space-y-4 animate-pop">
+                
+                <!-- کارت تعاملی معرفی من (مخصوص کیان) -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-amber-300">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-base sm:text-lg font-black text-amber-800 flex items-center gap-1.5">
+                            <span>🪪</span>
+                            <span>کارت معرفی خودت در اسپانیا</span>
+                        </h3>
+                        <span class="text-[11px] bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full font-extrabold">قابل ویرایش</span>
+                    </div>
+                    <div class="flex gap-2 mb-3">
+                        <input type="text" id="introNameInput" value="کیان" oninput="updateIntroBuilder()" placeholder="نام به فارسی..." class="w-1/2 px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-amber-400 text-sm font-extrabold outline-none">
+                        <input type="text" id="introSpanishNameInput" value="Kian" oninput="updateIntroBuilder()" placeholder="Name in Spanish..." class="w-1/2 px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-amber-400 text-sm font-extrabold outline-none dir-ltr text-left">
+                    </div>
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-3.5 rounded-2xl border border-amber-200 space-y-1.5">
+                        <div id="introEsBox" class="text-base sm:text-lg font-black text-indigo-800 dir-ltr text-left">
+                            ¡Hola! Me llamo Kian. Tengo nueve años y vivo en España.
+                        </div>
+                        <div id="introPronBox" class="text-xs font-extrabold text-amber-700">
+                            تلفظ: اولا! مِه یامو کیان. تِنگو نوئِوِه آنیوس ای بیبو اِن اِسپانیا.
+                        </div>
+                        <div id="introFaBox" class="text-xs sm:text-sm font-bold text-slate-700">
+                            معنی: سلام! اسم من کیان است. ۹ سال دارم و در اسپانیا زندگی می‌کنم.
+                        </div>
+                        <div class="flex gap-2 pt-2">
+                            <button onclick="playIntroSentence(0.95)" class="btn-3d flex-1 bg-emerald-500 text-white py-2 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1">
+                                <span>🔊</span>
+                                <span>پخش معرفی</span>
+                            </button>
+                            <button onclick="playIntroSentence(0.6)" class="btn-3d bg-amber-400 text-amber-950 px-4 py-2 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1">
+                                <span>🐢</span>
+                                <span>آهسته</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- انتخابگر ۴ سناریوی مکالمه واقعی -->
+                <div>
+                    <h3 class="text-sm font-black text-slate-600 mb-2 px-1">یک موقعیت مکالمه را انتخاب کن:</h3>
+                    <div id="dialogueSelectorGrid" class="grid grid-cols-2 gap-2.5">
+                        <!-- ۴ دکمه سناریو با جاوااسکریپت ساخته می‌شوند -->
+                    </div>
+                </div>
+
+                <!-- نمایش گفت‌وگو به سبک پیام‌رسان -->
+                <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-sky-200">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                        <div>
+                            <h3 id="activeDialogueTitle" class="font-black text-base sm:text-lg text-sky-800">در مدرسه اسپانیا</h3>
+                            <p id="activeDialogueSub" class="text-xs text-slate-500 font-bold">گفت‌وگوی کیان با معلم و هم‌کلاسی</p>
+                        </div>
+                        <button onclick="playFullDialogue()" id="playAllDialogueBtn" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white px-3.5 py-2 rounded-xl font-black text-xs flex items-center gap-1">
+                            <span>▶️</span>
+                            <span>پخش کل مکالمه</span>
+                        </button>
+                    </div>
+
+                    <div id="dialogueMessagesContainer" class="space-y-3">
+                        <!-- حباب‌های مکالمه اینجا ساخته می‌شوند -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ************************************************* -->
+            <!-- تب ۳: بازی و آزمون (Games - ۳ بازی متنوع)         -->
+            <!-- ************************************************* -->
+            <section id="view-games" class="hidden space-y-4 animate-pop">
+                
+                <!-- منوی انتخاب از بین ۳ بازی -->
+                <div id="gamesLobbyView" class="space-y-3.5">
+                    <div class="bg-gradient-to-l from-purple-600 to-indigo-600 text-white rounded-3xl p-4 sm:p-5 shadow-md">
+                        <h2 class="text-xl font-black flex items-center gap-2">
+                            <span>🎮</span>
+                            <span>سالن بازی و تمرین اسپانیایی</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-purple-100 font-semibold mt-1">
+                            بازی کن، امتیاز XP بگیر و سطح خودت را بالا ببر!
+                        </p>
+                    </div>
+
+                    <!-- انتخاب موضوع سوالات -->
+                    <div class="bg-white rounded-2xl p-3.5 shadow-sm border-2 border-slate-200">
+                        <label class="block text-xs font-black text-slate-600 mb-1.5">موضوع سوالات بازی:</label>
+                        <select id="gameTopicSelect" class="w-full p-2.5 rounded-xl border-2 border-sky-200 font-extrabold text-sm text-slate-800 bg-sky-50/50 outline-none">
+                            <option value="all">🌟 همه ۱۰ درس (مخلوط قهرمانی)</option>
+                            <option value="greetings">👋 سلام و احوالپرسی</option>
+                            <option value="numbers">🔢 اعداد ۱ تا ۵۰</option>
+                            <option value="colors">🎨 رنگ‌ها و شکل‌ها</option>
+                            <option value="animals">🦁 حیوانات</option>
+                            <option value="school">🏫 مدرسه و کلاس درس</option>
+                            <option value="family">👨‍👩‍👧‍👦 خانواده و دوستان</option>
+                            <option value="food">🍕 خوراکی‌ها و رستوران</option>
+                            <option value="calendar">📅 روزها، ماه‌ها و فصل‌ها</option>
+                            <option value="body">😊 بدن و احساسات</option>
+                            <option value="essential">🆘 جملات ضروری روزمره</option>
+                        </select>
+                    </div>
+
+                    <!-- کارت بازی ۱: چالش شنیداری -->
+                    <button onclick="launchGame('listening')" class="w-full btn-3d bg-white hover:bg-sky-50 p-4 rounded-3xl border-2 border-sky-300 flex items-center justify-between text-right">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-3xl shrink-0">
+                                🎧
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-black text-base sm:text-lg text-slate-800">۱. چالش شنیداری</h3>
+                                    <span class="text-[10px] bg-sky-100 text-sky-700 font-black px-2 py-0.5 rounded-full">+۱۵ XP</span>
+                                </div>
+                                <p class="text-xs text-slate-500 font-bold mt-0.5">صدای اسپانیایی را بشنو و معنی درست را پیدا کن!</p>
+                            </div>
+                        </div>
+                        <span class="text-xl text-sky-500 font-black">◀</span>
+                    </button>
+
+                    <!-- کارت بازی ۲: شکار کلمات -->
+                    <button onclick="launchGame('vocab')" class="w-full btn-3d bg-white hover:bg-emerald-50 p-4 rounded-3xl border-2 border-emerald-300 flex items-center justify-between text-right">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl shrink-0">
+                                🎯
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-black text-base sm:text-lg text-slate-800">۲. شکار کلمات سریع</h3>
+                                    <span class="text-[10px] bg-emerald-100 text-emerald-700 font-black px-2 py-0.5 rounded-full">+۱۵ XP</span>
+                                </div>
+                                <p class="text-xs text-slate-500 font-bold mt-0.5">کلمه فارسی را ببین و معادل اسپانیایی‌اش را شکار کن!</p>
+                            </div>
+                        </div>
+                        <span class="text-xl text-emerald-500 font-black">◀</span>
+                    </button>
+
+                    <!-- کارت بازی ۳: جمله‌ساز -->
+                    <button onclick="launchGame('builder')" class="w-full btn-3d bg-white hover:bg-amber-50 p-4 rounded-3xl border-2 border-amber-300 flex items-center justify-between text-right">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl shrink-0">
+                                🧩
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-black text-base sm:text-lg text-slate-800">۳. پازل جمله‌ساز</h3>
+                                    <span class="text-[10px] bg-amber-100 text-amber-800 font-black px-2 py-0.5 rounded-full">+۲۰ XP</span>
+                                </div>
+                                <p class="text-xs text-slate-500 font-bold mt-0.5">کلمه‌های اسپانیایی را به ترتیب بچین تا جمله درست ساخته شود!</p>
+                            </div>
+                        </div>
+                        <span class="text-xl text-amber-500 font-black">◀</span>
+                    </button>
+                </div>
+
+                <!-- صفحه اجرای بازی فعال -->
+                <div id="activeGameArea" class="hidden space-y-4">
+                    <!-- نوار وضعیت بازی -->
+                    <div class="bg-white rounded-2xl p-3.5 shadow-sm border-2 border-indigo-100">
+                        <div class="flex items-center justify-between text-xs font-black mb-2">
+                            <span id="gameCounterLabel" class="text-indigo-700">مرحله ۱ از ۸</span>
+                            <span id="gameCurrentXpLabel" class="bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">⭐ ۰ XP</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="gameBarFill" class="h-full bg-gradient-to-l from-indigo-500 to-emerald-400 transition-all duration-300" style="width: 12%"></div>
+                        </div>
+                    </div>
+
+                    <!-- کارت اصلی سوال -->
+                    <div class="bg-white rounded-3xl p-5 shadow-lg border-2 border-sky-200 text-center">
+                        <div id="gameInstructionBadge" class="inline-block bg-sky-100 text-sky-800 text-xs font-black px-3 py-1 rounded-full mb-3">
+                            راهنمای بازی
+                        </div>
+
+                        <!-- بخش نمایش صورت سوال -->
+                        <div id="gameQuestionContent" class="my-2"></div>
+
+                        <!-- بخش گزینه‌ها (برای بازی ۱ و ۲) -->
+                        <div id="gameMultipleChoiceArea" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4"></div>
+
+                        <!-- بخش پازل جمله‌ساز (برای بازی ۳) -->
+                        <div id="sentenceBuilderArea" class="hidden mt-4 space-y-4">
+                            <!-- جایگاه قرارگیری کلمات انتخاب‌شده -->
+                            <div id="builderAnswerSlots" class="min-h-[64px] p-3 rounded-2xl bg-indigo-50 border-2 border-dashed border-indigo-300 flex flex-wrap items-center justify-center gap-2 dir-ltr">
+                                <span class="text-xs text-indigo-400 font-bold">روی کلمه‌های پایین بزن تا اینجا چیده شوند...</span>
+                            </div>
+                            <!-- بانک کلمات به هم ریخته -->
+                            <div id="builderWordBank" class="flex flex-wrap items-center justify-center gap-2 dir-ltr"></div>
+                            <!-- دکمه بررسی جمله -->
+                            <button id="checkBuilderBtn" onclick="verifySentenceBuilder()" class="btn-3d w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-black text-base">
+                                ✅ بررسی جمله من
+                            </button>
+                        </div>
+
+                        <!-- بازخورد درست یا غلط -->
+                        <div id="gameRoundFeedback" class="hidden mt-4 p-3.5 rounded-2xl font-black text-sm animate-pop"></div>
+
+                        <button id="gameNextRoundBtn" onclick="advanceGameRound()" class="hidden btn-3d mt-3 w-full py-3 bg-sky-500 text-white rounded-2xl font-black text-base">
+                            مرحله بعدی ⬅️
+                        </button>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="quitGameToLobby()" class="text-xs font-bold text-slate-500 hover:text-rose-600 underline">
+                            خروج از بازی و بازگشت به سالن بازی
+                        </button>
+                    </div>
+                </div>
+
+                <!-- صفحه پایان بازی -->
+                <div id="gameSummaryView" class="hidden bg-white rounded-3xl p-6 shadow-xl border-4 border-amber-300 text-center animate-pop">
+                    <div id="summaryEmoji" class="text-6xl mb-2 animate-bounce">🏆</div>
+                    <h2 id="summaryTitle" class="text-2xl font-black text-slate-800">¡Genial Kian! عالی بود!</h2>
+                    <p id="summarySub" class="text-xs sm:text-sm text-slate-600 font-bold mt-1 mb-5">امتیازهای این مرحله به پروفایل تو اضافه شد.</p>
+
+                    <div class="grid grid-cols-2 gap-3 mb-5">
+                        <div class="bg-emerald-50 border-2 border-emerald-200 p-3 rounded-2xl">
+                            <div class="text-xs font-bold text-emerald-700">پاسخ‌های درست</div>
+                            <div id="summaryCorrectText" class="text-2xl font-black text-emerald-600 mt-1">۷ از ۸</div>
+                        </div>
+                        <div class="bg-amber-50 border-2 border-amber-200 p-3 rounded-2xl">
+                            <div class="text-xs font-bold text-amber-700">امتیاز کسب‌شده</div>
+                            <div id="summaryXpText" class="text-2xl font-black text-amber-600 mt-1">+۱۲۰ XP</div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2.5">
+                        <button onclick="replaySameGame()" class="btn-3d flex-1 py-3 bg-emerald-500 text-white rounded-2xl font-black text-sm">
+                            🔄 بازی دوباره
+                        </button>
+                        <button onclick="quitGameToLobby()" class="btn-3d flex-1 py-3 bg-sky-500 text-white rounded-2xl font-black text-sm">
+                            🎮 انتخاب بازی دیگر
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ************************************************* -->
+            <!-- تب ۴: پیشرفت من (Profile, Badges & APK Guide)     -->
+            <!-- ************************************************* -->
+            <section id="view-profile" class="hidden space-y-4 animate-pop">
+                
+                <!-- کارت پروفایل و سطح کیان -->
+                <div class="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 text-white rounded-3xl p-5 shadow-lg relative overflow-hidden">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-3xl bg-white/20 backdrop-blur-md border-2 border-amber-300 flex items-center justify-center text-4xl shadow-md">
+                            🦁
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-xl font-black">کیان (قهرمان اسپانیا 🇪🇸)</h2>
+                            <div class="flex flex-wrap items-center gap-2 mt-1">
+                                <span id="profileLevelTitle" class="bg-amber-300 text-amber-950 text-xs font-black px-2.5 py-0.5 rounded-full">
+                                    سطح ۱: کاوشگر تازه‌کار
+                                </span>
+                                <span id="profileTotalXp" class="text-xs font-extrabold text-purple-100">
+                                    مجموع امتیاز: ۰ XP
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 bg-black/20 p-3 rounded-2xl">
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>پیشرفت تا سطح بعدی</span>
+                            <span id="profileNextLevelXp">۰ / ۲۰۰ XP</span>
+                        </div>
+                        <div class="w-full h-3 bg-white/20 rounded-full overflow-hidden">
+                            <div id="profileXpBar" class="h-full bg-amber-300 rounded-full transition-all duration-500" style="width: 5%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- آمار کلی -->
+                <div class="grid grid-cols-3 gap-2.5 text-center">
+                    <div class="bg-white p-3 rounded-2xl shadow-sm border-2 border-emerald-100">
+                        <div class="text-2xl">📚</div>
+                        <div id="statMasteredCount" class="text-xl font-black text-emerald-600 mt-1">۰</div>
+                        <div class="text-[11px] font-bold text-slate-500">کلمه یادگرفته</div>
+                    </div>
+                    <div class="bg-white p-3 rounded-2xl shadow-sm border-2 border-amber-100">
+                        <div class="text-2xl">🔥</div>
+                        <div id="statStreakCount" class="text-xl font-black text-amber-600 mt-1">۱ روز</div>
+                        <div class="text-[11px] font-bold text-slate-500">تداوم تمرین</div>
+                    </div>
+                    <div class="bg-white p-3 rounded-2xl shadow-sm border-2 border-sky-100">
+                        <div class="text-2xl">🏅</div>
+                        <div id="statBadgesCount" class="text-xl font-black text-sky-600 mt-1">۰ / ۶</div>
+                        <div class="text-[11px] font-bold text-slate-500">مدال‌های افتخار</div>
+                    </div>
+                </div>
+
+                <!-- مدال‌های افتخار (Badges) -->
+                <div class="bg-white rounded-3xl p-4 shadow-sm border-2 border-amber-200">
+                    <h3 class="text-base font-black text-slate-800 mb-3 flex items-center gap-1.5">
+                        <span>🏆</span>
+                        <span>مدال‌های افتخار کیان</span>
+                    </h3>
+                    <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        <!-- ۶ مدال با جاوااسکریپت رندر می‌شوند -->
+                    </div>
+                </div>
+
+                <!-- پیشرفت به تفکیک هر ۱۰ درس -->
+                <div class="bg-white rounded-3xl p-4 shadow-sm border-2 border-slate-200">
+                    <h3 class="text-base font-black text-slate-800 mb-3">📊 وضعیت یادگیری هر درس:</h3>
+                    <div id="categoryProgressList" class="space-y-2.5">
+                        <!-- نوار پیشرفت هر درس -->
+                    </div>
+                </div>
+
+                <!-- دکمه‌های مدیریت پیشرفت و تبدیل به APK -->
+                <div class="bg-white rounded-3xl p-4 shadow-sm border-2 border-slate-200 space-y-2.5">
+                    <button onclick="openInstallModal()" class="btn-3d w-full py-3 bg-sky-500 text-white rounded-2xl font-black text-sm flex items-center justify-center gap-2">
+                        <span>📲</span>
+                        <span>راهنمای نصب روی گوشی اندروید و ساخت APK</span>
+                    </button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="exportProgressText()" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-extrabold text-xs">
+                            📋 کپی کد پشتیبان
+                        </button>
+                        <button onclick="confirmResetProgress()" class="py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl font-extrabold text-xs">
+                            🗑️ شروع مجدد پیشرفت
+                        </button>
+                    </div>
+                    <div id="profileActionMsg" class="hidden text-center text-xs font-bold text-emerald-600 pt-1"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ================================================= -->
+        <!-- نوار ناوبری ثابت پایین صفحه (Android Bottom Nav)  -->
+        <!-- ================================================= -->
+        <nav class="fixed bottom-0 left-0 right-0 z-50 flex justify-center pointer-events-none">
+            <div class="w-full max-w-[680px] bg-white/95 backdrop-blur-md border-t-2 border-slate-200 px-2 py-1.5 grid grid-cols-4 gap-1 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] pointer-events-auto">
+                <button onclick="switchAppTab('lessons')" id="tabBtn-lessons" class="flex flex-col items-center justify-center py-1.5 rounded-2xl bg-red-50 text-red-600 font-black transition-all">
+                    <span class="text-xl leading-none">📚</span>
+                    <span class="text-[11px] mt-1">درس‌ها</span>
+                </button>
+                <button onclick="switchAppTab('conversations')" id="tabBtn-conversations" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-slate-50 font-bold transition-all">
+                    <span class="text-xl leading-none">💬</span>
+                    <span class="text-[11px] mt-1">مکالمه</span>
+                </button>
+                <button onclick="switchAppTab('games')" id="tabBtn-games" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-slate-50 font-bold transition-all">
+                    <span class="text-xl leading-none">🎮</span>
+                    <span class="text-[11px] mt-1">بازی و آزمون</span>
+                </button>
+                <button onclick="switchAppTab('profile')" id="tabBtn-profile" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-slate-50 font-bold transition-all">
+                    <span class="text-xl leading-none">🏆</span>
+                    <span class="text-[11px] mt-1">پیشرفت من</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ================================================= -->
+        <!-- مودال راهنمای نصب روی اندروید و ساخت فایل APK     -->
+        <!-- ================================================= -->
+        <div id="installModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-4 border-sky-400 animate-pop max-h-[88vh] overflow-y-auto">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                    <h3 class="text-lg font-black text-sky-800 flex items-center gap-2">
+                        <span>📱</span>
+                        <span>نصب اپلیکیشن روی گوشی اندروید</span>
+                    </h3>
+                    <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-black">✖</button>
+                </div>
+
+                <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <div class="bg-emerald-50 border-2 border-emerald-200 p-3.5 rounded-2xl">
+                        <div class="font-black text-emerald-800 mb-1">روش اول (سریع‌ترین و بدون نیاز به نصب برنامه جانبی):</div>
+                        <p class="font-semibold">
+                            این فایل HTML را روی گوشی اندروید کیان با مرورگر <strong>Chrome</strong> باز کنید. سپس روی دکمه سه‌نقطه بالا (⋮) بزنید و گزینه <strong>«Add to Home screen» (افزودن به صفحه اصلی)</strong> را انتخاب کنید. آیکون اپلیکیشن دقیقاً مثل یک برنامه اندرویدی روی صفحه گوشی قرار می‌گیرد و بدون اینترنت هم کار می‌کند!
+                        </p>
+                    </div>
+
+                    <div class="bg-sky-50 border-2 border-sky-200 p-3.5 rounded-2xl">
+                        <div class="font-black text-sky-800 mb-1">روش دوم (ساخت فایل نصبی واقعی APK):</div>
+                        <p class="font-semibold">
+                            اگر فایل نصبی <code>.apk</code> می‌خواهید، کافی است این فایل HTML را در یکی از ابزارهای رایگان تبدیل وب به اندروید مثل <strong>Website 2 APK Builder</strong> (در ویندوز) یا سایت <strong>PWABuilder.com</strong> یا <strong>Median.co</strong> آپلود کنید تا در کمتر از ۱ دقیقه فایل APK آماده نصب تحویل بگیرید.
+                        </p>
+                    </div>
+                </div>
+
+                <button onclick="closeInstallModal()" class="btn-3d mt-4 w-full py-3 bg-sky-500 text-white rounded-2xl font-black text-sm">
+                    متوجه شدم! 👍
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // =================================================
+        // ۱. پایگاه داده جامع ۱۰ درس آموزشی (حدود ۱۴۰ واژه و عبارت)
+        // =================================================
+        const lessonsDatabase = [
+            {
+                id: 'greetings',
+                title: 'سلام و احوالپرسی',
+                emoji: '👋',
+                color: 'from-sky-500 to-blue-600',
+                desc: 'عبارت‌های مودبانه روزمره در اسپانیا',
+                items: [
+                    { id: 'gr1', es: 'Hola', fa: 'سلام', pron: 'اولا', exEs: '¡Hola! ¿Cómo estás?', exFa: 'سلام! حالت چطور است؟' },
+                    { id: 'gr2', es: 'Buenos días', fa: 'صبح بخیر', pron: 'بوئِنوس دیاس', exEs: 'Buenos días, mamá.', exFa: 'صبح بخیر مامان.' },
+                    { id: 'gr3', es: 'Buenas tardes', fa: 'عصر بخیر', pron: 'بوئِناس تاردِس', exEs: 'Buenas tardes, profesor.', exFa: 'عصر بخیر آقا معلم.' },
+                    { id: 'gr4', es: 'Buenas noches', fa: 'شب بخیر', pron: 'بوئِناس نوچِس', exEs: 'Buenas noches y hasta mañana.', exFa: 'شب بخیر و تا فردا.' },
+                    { id: 'gr5', es: '¿Cómo estás?', fa: 'حالت چطور است؟', pron: 'کومو اِستاس؟', exEs: 'Hola amigo, ¿cómo estás hoy?', exFa: 'سلام دوست من، امروز حالت چطوره؟' },
+                    { id: 'gr6', es: 'Muy bien, gracias', fa: 'خیلی خوبم، ممنون', pron: 'موی بیِـن، گراسیاس', exEs: 'Estoy muy bien, gracias.', exFa: 'من خیلی خوبم، متشکرم.' },
+                    { id: 'gr7', es: 'Me llamo Kian', fa: 'اسم من کیان است', pron: 'مِه یامو کیان', exEs: '¡Hola! Me llamo Kian.', exFa: 'سلام! اسم من کیان است.' },
+                    { id: 'gr8', es: 'Mucho gusto', fa: 'از آشنایی با شما خوشبختم', pron: 'موچو گوستو', exEs: 'Mucho gusto en conocerte.', exFa: 'از آشنایی با تو خوشبختم.' },
+                    { id: 'gr9', es: 'Por favor', fa: 'لطفاً', pron: 'پور فاوور', exEs: 'Un vaso de agua, por favor.', exFa: 'یک لیوان آب، لطفاً.' },
+                    { id: 'gr10', es: 'Muchas gracias', fa: 'خیلی ممنون', pron: 'موچاس گراسیاس', exEs: 'Muchas gracias por tu ayuda.', exFa: 'خیلی ممنون بابت کمکت.' },
+                    { id: 'gr11', es: 'De nada', fa: 'خواهش می‌کنم', pron: 'دِ نادا', exEs: 'De nada, amigo.', exFa: 'خواهش می‌کنم رفیق.' },
+                    { id: 'gr12', es: 'Perdón / Disculpa', fa: 'ببخشید / عذر می‌خواهم', pron: 'پِردون / دیسکولپا', exEs: 'Perdón, ¿puedo pasar?', exFa: 'ببخشید، می‌توانم رد شوم؟' },
+                    { id: 'gr13', es: 'Hasta luego', fa: 'فعلاً خداحافظ / بعداً می‌بینمت', pron: 'آستا لوئِگو', exEs: '¡Adiós! Hasta luego.', exFa: 'خداحافظ! بعداً می‌بینمت.' },
+                    { id: 'gr14', es: '¡Nos vemos!', fa: 'می‌بینمت!', pron: 'نوس بِـموس!', exEs: '¡Nos vemos mañana en el parque!', exFa: 'فردا در پارک می‌بینمت!' }
+                ]
+            },
+            {
+                id: 'numbers',
+                title: 'اعداد ۱ تا ۵۰',
+                emoji: '🔢',
+                color: 'from-amber-500 to-orange-600',
+                desc: 'شمارش اعداد به زبان اسپانیایی',
+                items: [
+                    { id: 'num1', es: 'Uno', fa: 'یک (۱)', pron: 'اونو', exEs: 'Tengo un perro.', exFa: 'من یک سگ دارم.' },
+                    { id: 'num2', es: 'Dos', fa: 'دو (۲)', pron: 'دوس', exEs: 'Dos manzanas rojas.', exFa: 'دو سیب قرمز.' },
+                    { id: 'num3', es: 'Tres', fa: 'سه (۳)', pron: 'ترِس', exEs: 'Hay tres libros en la mesa.', exFa: 'سه کتاب روی میز است.' },
+                    { id: 'num4', es: 'Cuatro', fa: 'چهار (۴)', pron: 'کواترو', exEs: 'Un gato tiene cuatro patas.', exFa: 'گربه چهار پا دارد.' },
+                    { id: 'num5', es: 'Cinco', fa: 'پنج (۵)', pron: 'سینکو', exEs: 'Cinco dedos en mi mano.', exFa: 'پنج انگشت در دست من.' },
+                    { id: 'num6', es: 'Seis', fa: 'شش (۶)', pron: 'سِئیس', exEs: 'Son las seis de la tarde.', exFa: 'ساعت شش عصر است.' },
+                    { id: 'num7', es: 'Siete', fa: 'هفت (۷)', pron: 'سیِـتِه', exEs: 'La semana tiene siete días.', exFa: 'هفته هفت روز دارد.' },
+                    { id: 'num8', es: 'Ocho', fa: 'هشت (۸)', pron: 'اوچو', exEs: 'Me levanto a las ocho.', exFa: 'ساعت هشت بیدار می‌شوم.' },
+                    { id: 'num9', es: 'Nueve', fa: 'نُه (۹) - سن کیان!', pron: 'نوئِوِه', exEs: 'Yo tengo nueve años.', exFa: 'من نُه سال دارم.' },
+                    { id: 'num10', es: 'Diez', fa: 'دَه (۱۰)', pron: 'دیِـس', exEs: '¡Un diez en el examen!', exFa: 'نمره ده (بیست) در امتحان!' },
+                    { id: 'num11', es: 'Once / Doce', fa: 'یازده (۱۱) / دوازده (۱۲)', pron: 'اونسِه / دوسِه', exEs: 'El año tiene doce meses.', exFa: 'سال دوازده ماه دارد.' },
+                    { id: 'num12', es: 'Quince', fa: 'پانزده (۱۵)', pron: 'کینسِه', exEs: 'Faltan quince minutos.', exFa: 'پانزده دقیقه مانده است.' },
+                    { id: 'num13', es: 'Veinte', fa: 'بیست (۲۰)', pron: 'بِـئینتِه', exEs: 'Hay veinte alumnos en clase.', exFa: 'بیست دانش‌آموز در کلاس هستند.' },
+                    { id: 'num14', es: 'Treinta', fa: 'سی (۳۰)', pron: 'ترِئینتا', exEs: 'El recreo dura treinta minutos.', exFa: 'زنگ تفریح سی دقیقه طول می‌کشد.' },
+                    { id: 'num15', es: 'Cuarenta / Cincuenta', fa: 'چهل (۴۰) / پنجاه (۵۰)', pron: 'کوارِنتا / سینکوئِنتا', exEs: 'Cincuenta puntos en el juego.', exFa: 'پنجاه امتیاز در بازی.' }
+                ]
+            },
+            {
+                id: 'colors',
+                title: 'رنگ‌ها و شکل‌ها',
+                emoji: '🎨',
+                color: 'from-pink-500 to-rose-600',
+                desc: 'رنگ‌های شاد و شکل‌های هندسی',
+                items: [
+                    { id: 'col1', es: 'Rojo', fa: 'قرمز', pron: 'روخو', exEs: 'La bandera tiene color rojo.', exFa: 'پرچم رنگ قرمز دارد.' },
+                    { id: 'col2', es: 'Azul', fa: 'آبی', pron: 'آسول', exEs: 'El cielo es muy azul.', exFa: 'آسمان خیلی آبی است.' },
+                    { id: 'col3', es: 'Verde', fa: 'سبز', pron: 'بِـردِه', exEs: 'La hierba del parque es verde.', exFa: 'چمن پارک سبز است.' },
+                    { id: 'col4', es: 'Amarillo', fa: 'زرد', pron: 'آماری‌یو', exEs: 'El sol es amarillo.', exFa: 'خورشید زرد است.' },
+                    { id: 'col5', es: 'Naranja', fa: 'نارنجی', pron: 'نارانخا', exEs: 'Me gusta el zumo de naranja.', exFa: 'آب پرتقال دوست دارم.' },
+                    { id: 'col6', es: 'Morado', fa: 'بنفش', pron: 'مورادو', exEs: 'Mi mochila es morada.', exFa: 'کوله‌پشتی من بنفش است.' },
+                    { id: 'col7', es: 'Rosa', fa: 'صورتی', pron: 'روسا', exEs: 'Una flor de color rosa.', exFa: 'یک گل صورتی رنگ.' },
+                    { id: 'col8', es: 'Negro', fa: 'مشکی / سیاه', pron: 'نِگرو', exEs: 'El gato negro duerme.', exFa: 'گربه مشکی خوابیده است.' },
+                    { id: 'col9', es: 'Blanco', fa: 'سفید', pron: 'بلانکو', exEs: 'La nieve es blanca.', exFa: 'برف سفید است.' },
+                    { id: 'col10', es: 'Marrón', fa: 'قهوه‌ای', pron: 'مارّون', exEs: 'El oso es marrón.', exFa: 'خرس قهوه‌ای است.' },
+                    { id: 'col11', es: 'Círculo', fa: 'دایره', pron: 'سیرکولو', exEs: 'La pelota es un círculo.', exFa: 'توپ شبیه دایره است.' },
+                    { id: 'col12', es: 'Cuadrado', fa: 'مربع', pron: 'کوادرادو', exEs: 'Dibuja un cuadrado azul.', exFa: 'یک مربع آبی بکش.' },
+                    { id: 'col13', es: 'Triángulo', fa: 'مثلث', pron: 'تری‌آنگولو', exEs: 'Un triángulo tiene tres lados.', exFa: 'مثلث سه ضلع دارد.' },
+                    { id: 'col14', es: 'Estrella', fa: 'ستاره', pron: 'اِسترِیا', exEs: '¡Ganaste una estrella!', exFa: 'تو یک ستاره برنده شدی!' }
+                ]
+            },
+            {
+                id: 'animals',
+                title: 'حیوانات',
+                emoji: '🦁',
+                color: 'from-emerald-500 to-green-600',
+                desc: 'نام حیوانات خانگی و وحشی',
+                items: [
+                    { id: 'ani1', es: 'El perro', fa: 'سگ', pron: 'اِل پِـرّو', exEs: 'El perro corre en el parque.', exFa: 'سگ در پارک می‌دود.' },
+                    { id: 'ani2', es: 'El gato', fa: 'گربه', pron: 'اِل گاتو', exEs: 'El gato bebe leche.', exFa: 'گربه شیر می‌نوشد.' },
+                    { id: 'ani3', es: 'El león', fa: 'شیر', pron: 'اِل لِئون', exEs: 'El león es el rey de la selva.', exFa: 'شیر سلطان جنگل است.' },
+                    { id: 'ani4', es: 'El tigre', fa: 'ببر', pron: 'اِل تیگرِه', exEs: 'El tigre es muy rápido.', exFa: 'ببر خیلی سریع است.' },
+                    { id: 'ani5', es: 'El elefante', fa: 'فیل', pron: 'اِل اِلِفانتِه', exEs: 'El elefante es enorme.', exFa: 'فیل خیلی بزرگ است.' },
+                    { id: 'ani6', es: 'El mono', fa: 'میمون', pron: 'اِل مونو', exEs: 'El mono come plátanos.', exFa: 'میمون موز می‌خورد.' },
+                    { id: 'ani7', es: 'El caballo', fa: 'اسب', pron: 'اِل کابایو', exEs: 'Me gusta montar a caballo.', exFa: 'اسب‌سواری دوست دارم.' },
+                    { id: 'ani8', es: 'El pájaro', fa: 'پرنده', pron: 'اِل پاخارو', exEs: 'El pájaro canta en el árbol.', exFa: 'پرنده روی درخت آواز می‌خواند.' },
+                    { id: 'ani9', es: 'El pez', fa: 'ماهی', pron: 'اِل پِـس', exEs: 'El pez nada en el agua.', exFa: 'ماهی در آب شنا می‌کند.' },
+                    { id: 'ani10', es: 'La tortuga', fa: 'لاک‌پشت', pron: 'لا تورتوگا', exEs: 'La tortuga camina despacio.', exFa: 'لاک‌پشت آهسته راه می‌رود.' },
+                    { id: 'ani11', es: 'El conejo', fa: 'خرگوش', pron: 'اِل کونِخو', exEs: 'El conejo salta alto.', exFa: 'خرگوش بلند می‌پرد.' },
+                    { id: 'ani12', es: 'El tiburón', fa: 'کوسه', pron: 'اِل تیبورون', exEs: 'El tiburón vive en el mar.', exFa: 'کوسه در دریا زندگی می‌کند.' }
+                ]
+            },
+            {
+                id: 'school',
+                title: 'مدرسه و کلاس درس',
+                emoji: '🏫',
+                color: 'from-indigo-500 to-blue-700',
+                desc: 'کلمات مهم برای مدرسه رفتن در اسپانیا',
+                items: [
+                    { id: 'sch1', es: 'El colegio / La escuela', fa: 'مدرسه', pron: 'اِل کولِخیو / لا اِسکوئِـلا', exEs: 'Voy al colegio en España.', exFa: 'من در اسپانیا به مدرسه می‌روم.' },
+                    { id: 'sch2', es: 'La mochila', fa: 'کوله‌پشتی', pron: 'لا موچیلا', exEs: 'Mis libros están en la mochila.', exFa: 'کتاب‌هایم داخل کوله‌پشتی هستند.' },
+                    { id: 'sch3', es: 'El profesor / La profesora', fa: 'آقا معلم / خانم معلم', pron: 'اِل پروفِسور / لا پروفِسورا', exEs: 'La profesora es muy amable.', exFa: 'خانم معلم خیلی مهربان است.' },
+                    { id: 'sch4', es: 'Los compañeros', fa: 'هم‌کلاسی‌ها', pron: 'لوس کومپانیِـروس', exEs: 'Juego con mis compañeros.', exFa: 'با هم‌کلاسی‌هایم بازی می‌کنم.' },
+                    { id: 'sch5', es: 'El recreo', fa: 'زنگ تفریح', pron: 'اِل رِکرِئو', exEs: '¡Ya es la hora del recreo!', exFa: 'الان وقت زنگ تفریح است!' },
+                    { id: 'sch6', es: 'Los deberes', fa: 'تکالیف مدرسه', pron: 'لوس دِبِـرِس', exEs: 'Hago los deberes por la tarde.', exFa: 'عصرها تکالیفم را انجام می‌دهم.' },
+                    { id: 'sch7', es: 'La pizarra', fa: 'تخته کلاس', pron: 'لا پیسارّا', exEs: 'Mira la pizarra, por favor.', exFa: 'لطفاً به تخته نگاه کن.' },
+                    { id: 'sch8', es: 'El cuaderno', fa: 'دفتر', pron: 'اِل کوادِرنو', exEs: 'Escribo en mi cuaderno.', exFa: 'در دفترم می‌نویسم.' },
+                    { id: 'sch9', es: 'El libro', fa: 'کتاب', pron: 'اِل لیبرو', exEs: 'Abre el libro de matemáticas.', exFa: 'کتاب ریاضی را باز کن.' },
+                    { id: 'sch10', es: 'El lápiz', fa: 'مداد', pron: 'اِل لاپیس', exEs: '¿Me prestas un lápiz?', exFa: 'یک مداد به من قرض می‌دهی؟' },
+                    { id: 'sch11', es: 'La goma', fa: 'پاک‌کن', pron: 'لا گوما', exEs: 'Borro con la goma.', exFa: 'با پاک‌کن پاک می‌کنم.' },
+                    { id: 'sch12', es: 'El estuche', fa: 'جامدادی', pron: 'اِل اِستوچِـه', exEs: 'Guardo los colores en el estuche.', exFa: 'مدادرنگی‌ها را در جامدادی می‌گذارم.' },
+                    { id: 'sch13', es: 'Las matemáticas', fa: 'ریاضی', pron: 'لاس ماتِماتیکاس', exEs: 'Me gustan las matemáticas.', exFa: 'من ریاضی دوست دارم.' },
+                    { id: 'sch14', es: 'Educación Física', fa: 'زنگ ورزش', pron: 'اِدوکاسیون فیسیکا', exEs: 'Hoy tenemos Educación Física.', exFa: 'امروز زنگ ورزش داریم.' }
+                ]
+            },
+            {
+                id: 'family',
+                title: 'خانواده و دوستان',
+                emoji: '👨‍👩‍👧‍👦',
+                color: 'from-purple-500 to-violet-700',
+                desc: 'اعضای خانواده و دوستیابی',
+                items: [
+                    { id: 'fam1', es: 'La familia', fa: 'خانواده', pron: 'لا فامیلیا', exEs: 'Quiero mucho a mi familia.', exFa: 'خانواده‌ام را خیلی دوست دارم.' },
+                    { id: 'fam2', es: 'Mamá / La madre', fa: 'مامان / مادر', pron: 'ماما / لا مادرِه', exEs: 'Mi mamá cocina muy rico.', exFa: 'مامانم خیلی خوشمزه آشپزی می‌کند.' },
+                    { id: 'fam3', es: 'Papá / El padre', fa: 'بابا / پدر', pron: 'پاپا / اِل پادرِه', exEs: 'Juego al fútbol con mi papá.', exFa: 'با بابام فوتبال بازی می‌کنم.' },
+                    { id: 'fam4', es: 'El hermano', fa: 'برادر', pron: 'اِل اِرمانو', exEs: 'Mi hermano es divertido.', exFa: 'برادرم بامزه است.' },
+                    { id: 'fam5', es: 'La hermana', fa: 'خواهر', pron: 'لا اِرمانا', exEs: 'Mi hermana lee un cuento.', exFa: 'خواهرم یک داستان می‌خواند.' },
+                    { id: 'fam6', es: 'El abuelo', fa: 'پدربزرگ', pron: 'اِل آبوئِـلو', exEs: 'Mi abuelo cuenta historias.', exFa: 'پدربزرگم داستان تعریف می‌کند.' },
+                    { id: 'fam7', es: 'La abuela', fa: 'مادربزرگ', pron: 'لا آبوئِـلا', exEs: 'Un abrazo para mi abuela.', exFa: 'یک بغل برای مادربزرگم.' },
+                    { id: 'fam8', es: 'Mi mejor amigo', fa: 'بهترین دوست من', pron: 'می مِخور آمیگو', exEs: 'Carlos es mi mejor amigo.', exFa: 'کارلوس بهترین دوست من است.' },
+                    { id: 'fam9', es: '¿Quieres jugar?', fa: 'می‌خواهی بازی کنیم؟', pron: 'کیِـرِس خوگار؟', exEs: '¡Hola! ¿Quieres jugar conmigo?', exFa: 'سلام! می‌خواهی با من بازی کنی؟' },
+                    { id: 'fam10', es: 'Vamos juntos', fa: 'باهم برویم', pron: 'باموس خونتوس', exEs: 'Vamos juntos al patio.', exFa: 'باهم به حیاط برویم.' },
+                    { id: 'fam11', es: 'Compartir', fa: 'شریک شدن / تقسیم کردن', pron: 'کومپارتیر', exEs: 'Me gusta compartir mis juguetes.', exFa: 'دوست دارم اسباب‌بازی‌هایم را شریک شوم.' },
+                    { id: 'fam12', es: 'Te quiero', fa: 'دوستت دارم', pron: 'تِه کیِـرو', exEs: '¡Te quiero mucho, mamá!', exFa: 'خیلی دوستت دارم مامان!' }
+                ]
+            },
+            {
+                id: 'food',
+                title: 'خوراکی‌ها و رستوران',
+                emoji: '🍕',
+                color: 'from-orange-500 to-red-600',
+                desc: 'سفارش غذا و خوراکی‌های خوشمزه اسپانیایی',
+                items: [
+                    { id: 'fd1', es: 'El agua', fa: 'آب', pron: 'اِل آگوا', exEs: 'Quiero beber agua fría.', exFa: 'می‌خواهم آب خنک بنوشم.' },
+                    { id: 'fd2', es: 'El pan', fa: 'نان', pron: 'اِل پان', exEs: 'El pan está calentito.', exFa: 'نان گرم است.' },
+                    { id: 'fd3', es: 'La leche', fa: 'شیر', pron: 'لا لِـچِـه', exEs: 'Tomo leche en el desayuno.', exFa: 'در صبحانه شیر می‌خورم.' },
+                    { id: 'fd4', es: 'La manzana', fa: 'سیب', pron: 'لا مانسانا', exEs: 'Como una manzana en el recreo.', exFa: 'در زنگ تفریح یک سیب می‌خورم.' },
+                    { id: 'fd5', es: 'El plátano', fa: 'موز', pron: 'اِل پلاتانو', exEs: 'El plátano es dulce.', exFa: 'موز شیرین است.' },
+                    { id: 'fd6', es: 'El bocadillo', fa: 'ساندویچ (خیلی رایج در اسپانیا!)', pron: 'اِل بوکادی‌یو', exEs: 'Tengo un bocadillo de queso.', exFa: 'یک ساندویچ پنیر دارم.' },
+                    { id: 'fd7', es: 'La tortilla de patatas', fa: 'کوکوی سیب‌زمینی اسپانیایی', pron: 'لا تورتیّا دِ پاتاتاس', exEs: '¡Me encanta la tortilla de patatas!', exFa: 'عاشق تورتیای سیب‌زمینی هستم!' },
+                    { id: 'fd8', es: 'Los churros', fa: 'چوروس (شیرینی معروف اسپانیا)', pron: 'لوس چورّوس', exEs: 'Churros con chocolate caliente.', exFa: 'چوروس با شکلات داغ.' },
+                    { id: 'fd9', es: 'El helado', fa: 'بستنی', pron: 'اِل اِلادو', exEs: 'Quiero un helado de fresa.', exFa: 'یک بستنی توت‌فرنگی می‌خواهم.' },
+                    { id: 'fd10', es: 'El pollo con arroz', fa: 'مرغ با برنج', pron: 'اِل پویو کون آرّوس', exEs: 'Hoy comemos pollo con arroz.', exFa: 'امروز مرغ با برنج می‌خوریم.' },
+                    { id: 'fd11', es: 'Tengo hambre', fa: 'گرسنه‌ام است', pron: 'تِنگو آمبرِه', exEs: 'Mamá, tengo mucha hambre.', exFa: 'مامان، خیلی گرسنه‌ام است.' },
+                    { id: 'fd12', es: 'Tengo sed', fa: 'تشنه‌ام است', pron: 'تِنگو سِـد', exEs: 'Tengo sed después de correr.', exFa: 'بعد از دویدن تشنه‌ام است.' },
+                    { id: 'fd13', es: '¡Qué rico!', fa: 'چقدر خوشمزه است!', pron: 'کِه ریکو!', exEs: '¡Mmm, qué rico está este pastel!', exFa: 'به به، این کیک چقدر خوشمزه است!' }
+                ]
+            },
+            {
+                id: 'calendar',
+                title: 'روزها، ماه‌ها و فصل‌ها',
+                emoji: '📅',
+                color: 'from-teal-500 to-emerald-600',
+                desc: 'تقویم، روزهای هفته و آب‌وهوا',
+                items: [
+                    { id: 'cal1', es: 'Lunes', fa: 'دوشنبه (اول هفته در اسپانیا)', pron: 'لونِـس', exEs: 'El lunes empieza el colegio.', exFa: 'دوشنبه مدرسه شروع می‌شود.' },
+                    { id: 'cal2', es: 'Martes', fa: 'سه‌شنبه', pron: 'مارتِـس', exEs: 'El martes tengo natación.', exFa: 'سه‌شنبه شنا دارم.' },
+                    { id: 'cal3', es: 'Miércoles', fa: 'چهارشنبه', pron: 'میِـرکولِـس', exEs: 'Hoy es miércoles.', exFa: 'امروز چهارشنبه است.' },
+                    { id: 'cal4', es: 'Jueves', fa: 'پنج‌شنبه', pron: 'خوئِـوِس', exEs: 'Mañana es jueves.', exFa: 'فردا پنج‌شنبه است.' },
+                    { id: 'cal5', es: 'Viernes', fa: 'جمعه', pron: 'بیِـرنِـس', exEs: '¡Por fin es viernes!', exFa: 'بالاخره جمعه شد!' },
+                    { id: 'cal6', es: 'Sábado y Domingo', fa: 'شنبه و یکشنبه (تعطیلات)', pron: 'سابادو ای دومینگو', exEs: 'El fin de semana descansamos.', exFa: 'آخر هفته استراحت می‌کنیم.' },
+                    { id: 'cal7', es: 'Hoy / Mañana / Ayer', fa: 'امروز / فردا / دیروز', pron: 'اوی / مانیانا / آیِـر', exEs: 'Hoy hace buen tiempo.', exFa: 'امروز هوا خوب است.' },
+                    { id: 'cal8', es: 'La primavera', fa: 'بهار', pron: 'لا پریماوِرا', exEs: 'En primavera salen las flores.', exFa: 'در بهار گل‌ها درمی‌آیند.' },
+                    { id: 'cal9', es: 'El verano', fa: 'تابستان', pron: 'اِل بِرانو', exEs: 'En verano vamos a la playa.', exFa: 'در تابستان به ساحل می‌رویم.' },
+                    { id: 'cal10', es: 'El otoño', fa: 'پاییز', pron: 'اِل اوتونیو', exEs: 'En otoño caen las hojas.', exFa: 'در پاییز برگ‌ها می‌ریزند.' },
+                    { id: 'cal11', es: 'El invierno', fa: 'زمستان', pron: 'اِل اینبیِـرنو', exEs: 'En invierno hace frío.', exFa: 'در زمستان هوا سرد است.' },
+                    { id: 'cal12', es: 'Mi cumpleaños', fa: 'تولد من', pron: 'می کومپلِـآنیوس', exEs: '¡Feliz cumpleaños, Kian!', exFa: 'تولدت مبارک کیان!' }
+                ]
+            },
+            {
+                id: 'body',
+                title: 'بدن و احساسات',
+                emoji: '😊',
+                color: 'from-cyan-500 to-sky-600',
+                desc: 'اعضای بدن و بیان احساسات',
+                items: [
+                    { id: 'bod1', es: 'La cabeza', fa: 'سَر', pron: 'لا کابِـسا', exEs: 'Me pongo la gorra en la cabeza.', exFa: 'کلاه را روی سرم می‌گذارم.' },
+                    { id: 'bod2', es: 'Los ojos', fa: 'چشم‌ها', pron: 'لوس اوخوس', exEs: 'Tengo dos ojos.', exFa: 'من دو چشم دارم.' },
+                    { id: 'bod3', es: 'La boca / La nariz', fa: 'دهان / بینی', pron: 'لا بوکا / لا ناریس', exEs: 'Sonrío con la boca.', exFa: 'با دهان لبخند می‌زنم.' },
+                    { id: 'bod4', es: 'Las manos', fa: 'دست‌ها', pron: 'لاس مانوس', exEs: 'Me lavo las manos antes de comer.', exFa: 'قبل از غذا دست‌هایم را می‌شویم.' },
+                    { id: 'bod5', es: 'Los pies / Las piernas', fa: 'پاها / ساق پا', pron: 'لوس پیِـس / لاس پیِـرناس', exEs: 'Chuto el balón con el pie.', exFa: 'با پا به توپ شوت می‌زنم.' },
+                    { id: 'bod6', es: 'Estoy feliz / contento', fa: 'خوشحالم', pron: 'اِستوی فِـلیس / کونتِـنتو', exEs: 'Estoy muy contento en España.', exFa: 'در اسپانیا خیلی خوشحالم.' },
+                    { id: 'bod7', es: 'Estoy triste', fa: 'ناراحتم', pron: 'اِستوی تریستِـه', exEs: 'No estés triste, juguemos.', exFa: 'ناراحت نباش، بیا بازی کنیم.' },
+                    { id: 'bod8', es: 'Estoy cansado', fa: 'خسته‌ام', pron: 'اِستوی کانسادو', exEs: 'Estoy cansado después del fútbol.', exFa: 'بعد از فوتبال خسته‌ام.' },
+                    { id: 'bod9', es: 'Tengo sueño', fa: 'خوابم می‌آید', pron: 'تِنگو سوئِـنیو', exEs: 'Es tarde y tengo sueño.', exFa: 'دیر وقت است و خوابم می‌آید.' },
+                    { id: 'bod10', es: 'Me duele la barriga', fa: 'دلم درد می‌کند', pron: 'مِه دوئِـلِه لا بارّیگا', exEs: 'Profesor, me duele la cabeza.', exFa: 'آقا معلم، سرم درد می‌کند.' },
+                    { id: 'bod11', es: 'Tengo calor / frío', fa: 'گرمم است / سردم است', pron: 'تِنگو کالور / فریو', exEs: '¡Qué calor hace hoy!', exFa: 'امروز چقدر هوا گرم است!' },
+                    { id: 'bod12', es: '¡Qué divertido!', fa: 'چقدر باحال و سرگرم‌کننده!', pron: 'کِه دیبِـرتیدو!', exEs: 'Este juego es muy divertido.', exFa: 'این بازی خیلی باحال است.' }
+                ]
+            },
+            {
+                id: 'essential',
+                title: 'جملات ضروری روزمره',
+                emoji: '🆘',
+                color: 'from-rose-500 to-red-600',
+                desc: 'جمله‌های نجات‌بخش در مدرسه و خیابان اسپانیا',
+                items: [
+                    { id: 'ess1', es: '¿Puedo ir al baño, por favor?', fa: 'اجازه هست بروم دستشویی، لطفاً؟', pron: 'پوئِـدو ایر آل بانیو، پور فاوور؟', exEs: 'Profesora, ¿puedo ir al baño?', exFa: 'خانم معلم، اجازه هست بروم دستشویی؟' },
+                    { id: 'ess2', es: 'No entiendo', fa: 'متوجه نمی‌شوم / نمی‌فهمم', pron: 'نو اِنتیِـندو', exEs: 'Perdón, no entiendo esta palabra.', exFa: 'ببخشید، این کلمه را متوجه نمی‌شوم.' },
+                    { id: 'ess3', es: 'Más despacio, por favor', fa: 'آهسته‌تر، لطفاً', pron: 'ماس دِسپاسیو، پور فاوور', exEs: '¿Puedes hablar más despacio, por favor?', exFa: 'می‌توانی آهسته‌تر صحبت کنی، لطفاً؟' },
+                    { id: 'ess4', es: '¿Puedes repetir?', fa: 'می‌توانی تکرار کنی؟', pron: 'پوئِـدِس رِپِـتیر؟', exEs: 'No escuché bien, ¿puedes repetir?', exFa: 'خوب نشنیدم، می‌توانی تکرار کنی؟' },
+                    { id: 'ess5', es: '¿Cómo se dice... en español?', fa: '... به اسپانیایی چه می‌شود؟', pron: 'کومو سِه دیسِه... اِن اِسپانیول؟', exEs: '¿Cómo se dice "سیب" en español?', exFa: '«سیب» به اسپانیایی چه می‌شود؟' },
+                    { id: 'ess6', es: '¿Qué significa esto?', fa: 'این یعنی چه؟', pron: 'کِه سیگنیفیکا اِستو؟', exEs: 'Profesor, ¿qué significa esta frase?', exFa: 'آقا معلم، این جمله یعنی چه؟' },
+                    { id: 'ess7', es: 'Necesito ayuda', fa: 'کمک نیاز دارم', pron: 'نِسِـسیتو آیودا', exEs: 'Por favor, necesito ayuda con esto.', exFa: 'لطفاً در این مورد کمک نیاز دارم.' },
+                    { id: 'ess8', es: '¡Es mi turno!', fa: 'نوبت من است!', pron: 'اِس می تورنو!', exEs: 'Ahora es mi turno de jugar.', exFa: 'الان نوبت من است که بازی کنم.' },
+                    { id: 'ess9', es: '¡Ten cuidado!', fa: 'مراقب باش!', pron: 'تِـن کوئیدادو!', exEs: '¡Ten cuidado con la bicicleta!', exFa: 'مراقب دوچرخه باش!' },
+                    { id: 'ess10', es: '¡Genial! / ¡Vale!', fa: 'عالیه! / باشه! (تکیه‌کلام اسپانیایی‌ها)', pron: 'خِـنیال! / بالِـه!', exEs: '¡Vale, vamos al parque!', exFa: 'باشه، بریم پارک!' },
+                    { id: 'ess11', es: 'Me gusta mucho', fa: 'خیلی دوستش دارم', pron: 'مِه گوستا موچو', exEs: 'Me gusta mucho vivir aquí.', exFa: 'زندگی کردن اینجا را خیلی دوست دارم.' },
+                    { id: 'ess12', es: '¡Lo logré!', fa: 'موفق شدم! / انجامش دادم!', pron: 'لو لوگرِه!', exEs: '¡Sí! ¡Lo logré!', exFa: 'بله! انجامش دادم!' }
+                ]
+            }
+        ];
+
+        // =================================================
+        // ۲. پایگاه داده ۴ مکالمه تعاملی واقعی
+        // =================================================
+        const dialoguesDatabase = [
+            {
+                id: 'school_chat',
+                title: '🏫 در مدرسه اسپانیا',
+                subtitle: 'گفت‌وگو با معلم و دوست جدید',
+                lines: [
+                    { speaker: 'خانم معلم', side: 'left', avatar: '👩‍🏫', es: '¡Buenos días, Kian! ¿Cómo estás hoy?', pron: 'بوئِنوس دیاس، کیان! کومو اِستاس اوی؟', fa: 'صبح بخیر کیان! امروز حالت چطور است؟' },
+                    { speaker: 'کیان', side: 'right', avatar: '🦁', es: '¡Buenos días! Estoy muy bien, gracias.', pron: 'بوئِنوس دیاس! اِستوی موی بیِـن، گراسیاس.', fa: 'صبح بخیر! خیلی خوبم، ممنون.' },
+                    { speaker: 'دوست هم‌کلاسی', side: 'left', avatar: '👦', es: 'Hola Kian, ¿quieres jugar al fútbol en el recreo?', pron: 'اولا کیان، کیِـرِس خوگار آل فوتبال اِن اِل رِکرِئو؟', fa: 'سلام کیان، می‌خواهی در زنگ تفریح فوتبال بازی کنیم؟' },
+                    { speaker: 'کیان', side: 'right', avatar: '🦁', es: '¡Sí, me encanta el fútbol! ¡Vamos!', pron: 'سی، مِه اِنکانتا اِل فوتبال! باموس!', fa: 'بله، عاشق فوتبالم! بزن بریم!' }
+                ]
+            },
+            {
+                id: 'park_chat',
+                title: '⚽ در پارک با دوستان',
+                subtitle: 'آشنایی و بازی در پارک محله',
+                lines: [
+                    { speaker: 'پسر اسپانیایی', side: 'left', avatar: '🧒', es: '¡Hola! Me llamo Mateo. ¿Cómo te llamas?', pron: 'اولا! مِه یامو ماتِئو. کومو تِه یاماس؟', fa: 'سلام! اسم من ماتئو است. اسم تو چیست؟' },
+                    { speaker: 'کیان', side: 'right', avatar: '🦁', es: 'Hola Mateo, me llamo Kian y tengo nueve años.', pron: 'اولا ماتِئو، مِه یامو کیان ای تِنگو نوئِوِه آنیوس.', fa: 'سلام ماتئو، اسم من کیان است و ۹ سال دارم.' },
+                    { speaker: 'ماتئو', side: 'left', avatar: '🧒', es: 'Yo también tengo nueve años. ¿Es tu turno?', pron: 'یو تامبیِـن تِنگو نوئِوِه آنیوس. اِس تو تورنو؟', fa: 'من هم ۹ سال دارم. نوبت توست؟' },
+                    { speaker: 'کیان', side: 'right', avatar: '🦁', es: '¡Sí, es mi turno! ¡Mira qué tiro!', pron: 'سی، اِس می تورنو! میرا کِه تیرو!', fa: 'بله، نوبت من است! ببین چه شوتی می‌زنم!' }
+                ]
+            },
+            {
+                id: 'shop_chat',
+                title: '🍦 خرید خوراکی و بستنی',
+                subtitle: 'سفارش دادن مودبانه در مغازه',
+                lines: [
+                    { speaker: 'فروشنده', side: 'left', avatar: '🧑‍🍳', es: '¡Hola! ¿Qué quieres tomar hoy?', pron: 'اولا! کِه کیِـرِس تومار اوی؟', fa: 'سلام! امروز چه میل داری؟' },
+                    { speaker: 'کیان', side: 'right', avatar: '🦁', es: 'Hola, quiero un helado de chocolate, por favor.', pron: 'اولا، کیِـرو اون اِلادو دِ چوکولاتِه، پور فاوور.', fa: 'سلام، یک بستنی شکلاتی می‌خواهم، لطفاً.' },
+                    { speaker: 'فروشنده', side: 'left', avatar: '🧑‍🍳', es: 'Aquí tienes. ¿Algo más?', pron: 'آکی تیِـنِس. آلگو ماس؟', fa: 'بفرما. چیز دیگری هم می‌خواهی؟' },
+                    { speaker: 'کیان', side: 'right', avatar: '🦁', es: 'No, muchas gracias. ¡Adiós!', pron: 'نو، موچاس گراسیاس. آدیوس!', fa: 'نه، خیلی ممنون. خداحافظ!' }
+                ]
+            },
+            {
+                id: 'class_help',
+                title: '🙋‍♂️ اجازه گرفتن در کلاس',
+                subtitle: 'عبارت‌های ضروری هنگام درس',
+                lines: [
+                    { speaker: 'کیان', side: 'right', avatar: '🦁', es: 'Perdón profesor, no entiendo esta palabra.', pron: 'پِردون پروفِسور، نو اِنتیِـندو اِستا پالابرا.', fa: 'ببخشید آقا معلم، این کلمه را متوجه نمی‌شوم.' },
+                    { speaker: 'آقا معلم', side: 'left', avatar: '👨‍🏫', es: 'No pasa nada, Kian. Te lo explico despacio.', pron: 'نو پاسا نادا، کیان. تِه لو اِکسپلیکو دِسپاسیو.', fa: 'اشکالی ندارد کیان. آهسته برایت توضیح می‌دهم.' },
+                    { speaker: 'کیان', side: 'right', avatar: '🦁', es: '¡Ahora sí entiendo! Muchas gracias.', pron: 'آئورا سی اِنتیِـندو! موچاس گراسیاس.', fa: 'الان متوجه شدم! خیلی ممنون.' },
+                    { speaker: 'آقا معلم', side: 'left', avatar: '👨‍🏫', es: '¡Muy bien! Eres muy inteligente.', pron: 'موی بیِـن! اِرِس موی اینتِلیخِـنتِه.', fa: 'آفرین! تو خیلی باهوشی.' }
+                ]
+            }
+        ];
+
+        // جملات مخصوص بازی سوم (پازل جمله‌ساز)
+        const sentencePuzzleBank = [
+            { fa: 'سلام! اسم من کیان است.', words: ['¡Hola!', 'Me', 'llamo', 'Kian.'], category: 'greetings' },
+            { fa: 'من نُه سال دارم.', words: ['Yo', 'tengo', 'nueve', 'años.'], category: 'numbers' },
+            { fa: 'من در اسپانیا زندگی می‌کنم.', words: ['Vivo', 'en', 'España.'], category: 'greetings' },
+            { fa: 'یک لیوان آب، لطفاً.', words: ['Un', 'vaso', 'de', 'agua,', 'por favor.'], category: 'food' },
+            { fa: 'اجازه هست بروم دستشویی؟', words: ['¿Puedo', 'ir', 'al', 'baño?'], category: 'essential' },
+            { fa: 'امروز زنگ ورزش داریم.', words: ['Hoy', 'tenemos', 'Educación', 'Física.'], category: 'school' },
+            { fa: 'آسمان خیلی آبی است.', words: ['El', 'cielo', 'es', 'muy', 'azul.'], category: 'colors' },
+            { fa: 'سگ در پارک می‌دود.', words: ['El', 'perro', 'corre', 'en', 'el parque.'], category: 'animals' },
+            { fa: 'من بستنی دوست دارم.', words: ['Me', 'gusta', 'el', 'helado.'], category: 'food' },
+            { fa: 'می‌خواهی با من بازی کنی؟', words: ['¿Quieres', 'jugar', 'conmigo?'], category: 'family' }
+        ];
+
+        // مدال‌های افتخار
+        const badgesList = [
+            { id: 'b_first', title: 'اولین قدم!', desc: 'یادگیری ۵ کلمه اسپانیایی', icon: '🌱', check: (st) => st.learned.size >= 5 },
+            { id: 'b_scholar', title: 'شاگرد زرنگ', desc: 'یادگیری ۲۵ کلمه اسپانیایی', icon: '🎓', check: (st) => st.learned.size >= 25 },
+            { id: 'b_master', title: 'استاد واژگان', desc: 'یادگیری ۶۰ کلمه اسپانیایی', icon: '👑', check: (st) => st.learned.size >= 60 },
+            { id: 'b_gamer', title: 'قهرمان بازی', desc: 'کسب ۲۰۰ امتیاز XP', icon: '🎮', check: (st) => st.xp >= 200 },
+            { id: 'b_superstar', title: 'سوپراستار اسپانیا', desc: 'رسیدن به سطح ۴ یا بالاتر', icon: '🚀', check: (st) => getLevelInfo(st.xp).level >= 4 },
+            { id: 'b_streak', title: 'باپشتکار', desc: 'تمرین روزانه مستمر', icon: '🔥', check: (st) => st.streak >= 1 }
+        ];
+
+        // =================================================
+        // ۳. مدیریت وضعیت و ذخیره‌سازی محلی (LocalStorage)
+        // =================================================
+        const STORAGE_KEY = 'hola_kian_spain_app_v2';
+        let appState = {
+            xp: 0,
+            learned: new Set(),
+            streak: 1,
+            lastVisitDate: '',
+            sfx: true
+        };
+
+        const faNums = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        function toFa(n) {
+            return n.toString().replace(/\d/g, d => faNums[d]);
+        }
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState.xp = parsed.xp || 0;
+                    appState.learned = new Set(parsed.learned || []);
+                    appState.streak = parsed.streak || 1;
+                    appState.lastVisitDate = parsed.lastVisitDate || '';
+                    appState.sfx = parsed.sfx !== undefined ? parsed.sfx : true;
+                }
+            } catch (e) {}
+
+            // محاسبه تداوم روزانه (Streak)
+            const today = new Date().toDateString();
+            if (appState.lastVisitDate && appState.lastVisitDate !== today) {
+                const yesterday = new Date(Date.now() - 86400000).toDateString();
+                if (appState.lastVisitDate === yesterday) {
+                    appState.streak += 1;
+                } else {
+                    appState.streak = 1;
+                }
+            }
+            appState.lastVisitDate = today;
+            saveAppState();
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    xp: appState.xp,
+                    learned: Array.from(appState.learned),
+                    streak: appState.streak,
+                    lastVisitDate: appState.lastVisitDate,
+                    sfx: appState.sfx
+                }));
+            } catch (e) {}
+            updateTopBarUI();
+        }
+
+        function getLevelInfo(xp) {
+            const level = Math.floor(xp / 150) + 1;
+            const currentLevelMin = (level - 1) * 150;
+            const nextLevelXp = level * 150;
+            const progressPct = Math.min(100, Math.round(((xp - currentLevelMin) / 150) * 100));
+            const titles = [
+                'کاوشگر تازه‌کار',
+                'مسافر مادرید',
+                'ستاره کلاس سوم',
+                'قهرمان بارسلونا',
+                'سخنگوی اسپانیایی',
+                'استاد بزرگ اسپانیا'
+            ];
+            const title = titles[Math.min(level - 1, titles.length - 1)];
+            return { level, progressPct, nextLevelXp, title };
+        }
+
+        function addXp(amount) {
+            const oldLvl = getLevelInfo(appState.xp).level;
+            appState.xp += amount;
+            const newLvl = getLevelInfo(appState.xp).level;
+            saveAppState();
+            if (newLvl > oldLvl) {
+                launchConfetti();
+                playFanfare();
+            }
+        }
+
+        function updateTopBarUI() {
+            const info = getLevelInfo(appState.xp);
+            document.getElementById('headerLevelBadge').textContent = `سطح ${toFa(info.level)}`;
+            document.getElementById('headerXpText').textContent = `${toFa(appState.xp)} XP`;
+            document.getElementById('headerStreakText').textContent = `🔥 ${toFa(appState.streak)} روز`;
+            document.getElementById('headerXpBar').style.width = `${Math.max(5, info.progressPct)}%`;
+            document.getElementById('sfxBtn').textContent = appState.sfx ? '🔊' : '🔇';
+        }
+
+        // =================================================
+        // ۴. سیستم صوتی (Web Speech API + Web Audio API)
+        // =================================================
+        let spanishVoice = null;
+        let audioCtx = null;
+
+        function initVoices() {
+            if (!('speechSynthesis' in window)) {
+                document.getElementById('ttsWarning').classList.remove('hidden');
+                return;
+            }
+            const load = () => {
+                const voices = window.speechSynthesis.getVoices();
+                spanishVoice = voices.find(v => v.lang === 'es-ES') ||
+                               voices.find(v => v.lang.startsWith('es')) || null;
+            };
+            load();
+            if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                window.speechSynthesis.onvoiceschanged = load;
+            }
+        }
+
+        function speakEs(text, rate = 0.95, onEndCallback = null) {
+            if (!('speechSynthesis' in window)) {
+                if (onEndCallback) onEndCallback();
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const clean = text.replace(/\.\.\./g, ' ');
+            const utter = new SpeechSynthesisUtterance(clean);
+            utter.lang = 'es-ES';
+            if (spanishVoice) utter.voice = spanishVoice;
+            utter.rate = rate;
+            utter.pitch = 1.05;
+            if (onEndCallback) {
+                utter.onend = onEndCallback;
+                utter.onerror = onEndCallback;
+            }
+            window.speechSynthesis.speak(utter);
+        }
+
+        function playTone(freq, dur, type = 'sine', delay = 0) {
+            if (!appState.sfx) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(0.14, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + dur);
+            } catch (e) {}
+        }
+
+        function playSuccess() {
+            playTone(523.25, 0.1, 'triangle', 0);
+            playTone(659.25, 0.1, 'triangle', 0.09);
+            playTone(783.99, 0.22, 'triangle', 0.18);
+        }
+
+        function playError() {
+            playTone(300, 0.16, 'sine', 0);
+            playTone(235, 0.22, 'sine', 0.14);
+        }
+
+        function playFanfare() {
+            playTone(523.25, 0.12, 'triangle', 0);
+            playTone(659.25, 0.12, 'triangle', 0.12);
+            playTone(783.99, 0.12, 'triangle', 0.24);
+            playTone(1046.50, 0.4, 'triangle', 0.36);
+        }
+
+        function toggleSfx() {
+            appState.sfx = !appState.sfx;
+            saveAppState();
+            if (appState.sfx) playTone(520, 0.08, 'sine');
+        }
+
+        function launchConfetti() {
+            const colors = ['#ef4444', '#facc15', '#3b82f6', '#22c55e', '#a855f7'];
+            for (let i = 0; i < 42; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti rounded-sm';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.top = '-12px';
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                c.style.animationDuration = (Math.random() * 2 + 1.4) + 's';
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 3400);
+            }
+        }
+
+        // =================================================
+        // ۵. ناوبری بین ۴ تب اصلی اپلیکیشن
+        // =================================================
+        function switchAppTab(tabName) {
+            playTone(460, 0.06, 'sine');
+            const views = ['lessons', 'conversations', 'games', 'profile'];
+            views.forEach(v => {
+                const sec = document.getElementById(`view-${v}`);
+                const btn = document.getElementById(`tabBtn-${v}`);
+                if (v === tabName) {
+                    sec.classList.remove('hidden');
+                    btn.className = 'flex flex-col items-center justify-center py-1.5 rounded-2xl bg-red-50 text-red-600 font-black transition-all scale-105';
+                } else {
+                    sec.classList.add('hidden');
+                    btn.className = 'flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:bg-slate-50 font-bold transition-all';
+                }
+            });
+
+            if (tabName === 'profile') {
+                renderProfileView();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =================================================
+        // ۶. منطق بخش درس‌ها (۱۰ دسته‌بندی + جستجو + تیک یادگیری)
+        // =================================================
+        let currentLessonCatId = 'greetings';
+        let searchQuery = '';
+
+        function renderCategoriesBar() {
+            const bar = document.getElementById('categoriesBar');
+            bar.innerHTML = '';
+            lessonsDatabase.forEach(cat => {
+                const isActive = (cat.id === currentLessonCatId && !searchQuery);
+                const btn = document.createElement('button');
+                btn.className = `shrink-0 px-3.5 py-2 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 border-2 transition-all ${
+                    isActive
+                    ? 'bg-red-500 text-white border-red-600 shadow-md'
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-amber-300'
+                }`;
+                btn.innerHTML = `<span>${cat.emoji}</span><span>${cat.title}</span>`;
+                btn.onclick = () => {
+                    playTone(540, 0.06, 'sine');
+                    searchQuery = '';
+                    document.getElementById('wordSearchInput').value = '';
+                    document.getElementById('clearSearchBtn').classList.add('hidden');
+                    currentLessonCatId = cat.id;
+                    renderCategoriesBar();
+                    renderLessonCards();
+                };
+                bar.appendChild(btn);
+            });
+        }
+
+        function handleWordSearch() {
+            const val = document.getElementById('wordSearchInput').value.trim().toLowerCase();
+            searchQuery = val;
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (val) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+            renderCategoriesBar();
+            renderLessonCards();
+        }
+
+        function clearWordSearch() {
+            document.getElementById('wordSearchInput').value = '';
+            searchQuery = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderCategoriesBar();
+            renderLessonCards();
+        }
+
+        function toggleWordLearned(wordId) {
+            if (appState.learned.has(wordId)) {
+                appState.learned.delete(wordId);
+                playTone(360, 0.06, 'sine');
+            } else {
+                appState.learned.add(wordId);
+                addXp(5);
+                playSuccess();
+            }
+            saveAppState();
+            renderLessonCards();
+        }
+
+        function renderLessonCards() {
+            const container = document.getElementById('lessonCardsContainer');
+            const banner = document.getElementById('lessonCategoryBanner');
+            container.innerHTML = '';
+
+            let itemsToShow = [];
+
+            if (searchQuery) {
+                banner.className = 'bg-gradient-to-l from-amber-500 to-orange-600 text-white rounded-3xl p-4 shadow-md flex items-center justify-between';
+                document.getElementById('lessonCatEmoji').textContent = '🔍';
+                document.getElementById('lessonCatTitle').textContent = `نتایج جستجو برای «${searchQuery}»`;
+                document.getElementById('lessonCatDesc').textContent = 'جستجو در میان تمام ۱۰ درس';
+
+                lessonsDatabase.forEach(cat => {
+                    cat.items.forEach(item => {
+                        if (
+                            item.es.toLowerCase().includes(searchQuery) ||
+                            item.fa.includes(searchQuery) ||
+                            item.pron.includes(searchQuery)
+                        ) {
+                            itemsToShow.push({ ...item, catBadge: `${cat.emoji} ${cat.title}` });
+                        }
+                    });
+                });
+                document.getElementById('lessonCatStats').textContent = `${toFa(itemsToShow.length)} مورد`;
+            } else {
+                const cat = lessonsDatabase.find(c => c.id === currentLessonCatId);
+                banner.className = `bg-gradient-to-l ${cat.color} text-white rounded-3xl p-4 shadow-md flex items-center justify-between gap-3`;
+                document.getElementById('lessonCatEmoji').textContent = cat.emoji;
+                document.getElementById('lessonCatTitle').textContent = cat.title;
+                document.getElementById('lessonCatDesc').textContent = cat.desc;
+
+                itemsToShow = cat.items;
+                const learnedInCat = cat.items.filter(i => appState.learned.has(i.id)).length;
+                document.getElementById('lessonCatStats').textContent = `${toFa(learnedInCat)} / ${toFa(cat.items.length)}`;
+            }
+
+            if (itemsToShow.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-8 text-center border-2 border-slate-200">
+                        <div class="text-4xl mb-2">🤔</div>
+                        <div class="font-black text-slate-700">کلمه‌ای با این عبارت پیدا نشد!</div>
+                    </div>
+                `;
+                return;
+            }
+
+            itemsToShow.forEach((item, index) => {
+                const isLearned = appState.learned.has(item.id);
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-3xl p-4 shadow-sm border-2 transition-all ${
+                    isLearned ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-100'
+                }`;
+
+                const safeEs = item.es.replace(/'/g, "\\'");
+                const safeExEs = item.exEs.replace(/'/g, "\\'");
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="space-y-1 flex-1">
+                            ${item.catBadge ? `<span class="inline-block text-[10px] font-extrabold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full mb-1">${item.catBadge}</span>` : ''}
+                            <div class="text-xl sm:text-2xl font-black text-slate-800 dir-ltr text-left sm:text-right">${item.es}</div>
+                            <div class="text-xs font-extrabold text-amber-700">تلفظ: ${item.pron}</div>
+                            <div class="text-sm sm:text-base font-extrabold text-sky-700 pt-0.5">${item.fa}</div>
+                        </div>
+
+                        <!-- دکمه‌های صوتی و تیک یاد گرفتم -->
+                        <div class="flex flex-col items-end gap-2 shrink-0">
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="speakEs('${safeEs}', 0.95)" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white px-3 py-2 rounded-xl font-black text-xs flex items-center gap-1" title="پخش عادی">
+                                    <span>🔊</span>
+                                    <span>بشنو</span>
+                                </button>
+                                <button onclick="speakEs('${safeEs}', 0.6)" class="btn-3d bg-amber-300 hover:bg-amber-400 text-amber-950 px-2.5 py-2 rounded-xl font-black text-xs" title="پخش آهسته لاک‌پشتی">
+                                    🐢
+                                </button>
+                            </div>
+                            <button onclick="toggleWordLearned('${item.id}')" class="px-2.5 py-1 rounded-xl text-xs font-black flex items-center gap-1 border transition-all ${
+                                isLearned
+                                ? 'bg-emerald-500 text-white border-emerald-600'
+                                : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-emerald-50'
+                            }">
+                                <span>${isLearned ? '✅' : '⬜'}</span>
+                                <span>${isLearned ? 'یاد گرفتم!' : 'یاد گرفتم'}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- باکس جمله مثال کاربردی -->
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 bg-slate-50/80 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+                        <div class="space-y-0.5">
+                            <div class="text-xs sm:text-sm font-black text-indigo-800 dir-ltr text-left sm:text-right">${item.exEs}</div>
+                            <div class="text-[11px] sm:text-xs font-bold text-slate-600">${item.exFa}</div>
+                        </div>
+                        <button onclick="speakEs('${safeExEs}', 0.9)" class="w-8 h-8 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-700 flex items-center justify-center text-sm shrink-0" title="شنیدن جمله مثال">
+                            🗣️
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // =================================================
+        // ۷. منطق بخش مکالمه (Conversations + Intro Builder)
+        // =================================================
+        let currentDialogueId = 'school_chat';
+
+        function updateIntroBuilder() {
+            const faName = document.getElementById('introNameInput').value.trim() || 'کیان';
+            const esName = document.getElementById('introSpanishNameInput').value.trim() || 'Kian';
+            document.getElementById('introEsBox').textContent = `¡Hola! Me llamo ${esName}. Tengo nueve años y vivo en España.`;
+            document.getElementById('introPronBox').textContent = `تلفظ: اولا! مِه یامو ${faName}. تِنگو نوئِوِه آنیوس ای بیبو اِن اِسپانیا.`;
+            document.getElementById('introFaBox').textContent = `معنی: سلام! اسم من ${faName} است. ۹ سال دارم و در اسپانیا زندگی می‌کنم.`;
+        }
+
+        function playIntroSentence(rate) {
+            const esName = document.getElementById('introSpanishNameInput').value.trim() || 'Kian';
+            speakEs(`Hola! Me llamo ${esName}. Tengo nueve años y vivo en España.`, rate);
+        }
+
+        function renderDialoguesSection() {
+            const grid = document.getElementById('dialogueSelectorGrid');
+            grid.innerHTML = '';
+
+            dialoguesDatabase.forEach(dlg => {
+                const isSelected = (dlg.id === currentDialogueId);
+                const btn = document.createElement('button');
+                btn.className = `p-3 rounded-2xl border-2 text-right transition-all ${
+                    isSelected
+                    ? 'bg-sky-500 text-white border-sky-600 shadow-md'
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-sky-300'
+                }`;
+                btn.innerHTML = `
+                    <div class="font-black text-xs sm:text-sm">${dlg.title}</div>
+                    <div class="text-[10px] mt-0.5 ${isSelected ? 'text-sky-100' : 'text-slate-400'} font-bold truncate">${dlg.subtitle}</div>
+                `;
+                btn.onclick = () => {
+                    playTone(520, 0.06, 'sine');
+                    currentDialogueId = dlg.id;
+                    renderDialoguesSection();
+                };
+                grid.appendChild(btn);
+            });
+
+            const activeDlg = dialoguesDatabase.find(d => d.id === currentDialogueId);
+            document.getElementById('activeDialogueTitle').textContent = activeDlg.title;
+            document.getElementById('activeDialogueSub').textContent = activeDlg.subtitle;
+
+            const msgBox = document.getElementById('dialogueMessagesContainer');
+            msgBox.innerHTML = '';
+
+            activeDlg.lines.forEach((line, idx) => {
+                const isRight = (line.side === 'right');
+                const row = document.createElement('div');
+                row.className = `flex items-end gap-2 ${isRight ? 'flex-row-reverse' : 'flex-row'}`;
+                const safeEs = line.es.replace(/'/g, "\\'");
+
+                row.innerHTML = `
+                    <div class="w-9 h-9 rounded-2xl bg-slate-100 flex items-center justify-center text-xl shrink-0 border border-slate-200">
+                        ${line.avatar}
+                    </div>
+                    <div class="max-w-[82%] p-3 ${isRight ? 'bg-emerald-50 border-2 border-emerald-200 chat-bubble-right' : 'bg-sky-50 border-2 border-sky-200 chat-bubble-left'}">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[11px] font-black ${isRight ? 'text-emerald-700' : 'text-sky-700'}">${line.speaker}</span>
+                            <div class="flex gap-1">
+                                <button onclick="speakEs('${safeEs}', 0.92)" class="bg-white px-2 py-0.5 rounded-lg text-xs font-black shadow-sm border border-slate-200">🔊</button>
+                                <button onclick="speakEs('${safeEs}', 0.6)" class="bg-amber-200 px-1.5 py-0.5 rounded-lg text-xs font-black">🐢</button>
+                            </div>
+                        </div>
+                        <div class="text-sm sm:text-base font-black text-slate-800 dir-ltr text-left">${line.es}</div>
+                        <div class="text-[11px] font-bold text-amber-700 mt-0.5">${line.pron}</div>
+                        <div class="text-xs font-bold text-slate-600 mt-1 pt-1 border-t border-black/5">${line.fa}</div>
+                    </div>
+                `;
+                msgBox.appendChild(row);
+            });
+        }
+
+        function playFullDialogue() {
+            const activeDlg = dialoguesDatabase.find(d => d.id === currentDialogueId);
+            let idx = 0;
+            function playNextLine() {
+                if (idx >= activeDlg.lines.length) return;
+                speakEs(activeDlg.lines[idx].es, 0.9, () => {
+                    idx++;
+                    setTimeout(playNextLine, 450);
+                });
+            }
+            playNextLine();
+        }
+
+        // =================================================
+        // ۸. منطق بخش بازی و آزمون (۳ بازی تعاملی)
+        // =================================================
+        let activeGameType = 'listening'; // 'listening', 'vocab', 'builder'
+        let gameRounds = [];
+        let roundIndex = 0;
+        let roundCorrectTotal = 0;
+        let roundXpEarned = 0;
+        let roundAnswered = false;
+        let selectedTileIndices = []; // برای بازی پازل جمله‌ساز
+        let currentShuffledTiles = [];
+
+        function launchGame(type) {
+            activeGameType = type;
+            playTone(600, 0.08, 'triangle');
+
+            const selectedTopic = document.getElementById('gameTopicSelect').value;
+            let wordPool = [];
+            if (selectedTopic === 'all') {
+                lessonsDatabase.forEach(c => wordPool.push(...c.items));
+            } else {
+                const found = lessonsDatabase.find(c => c.id === selectedTopic);
+                wordPool = found ? [...found.items] : [];
+            }
+
+            const TOTAL_ROUNDS = 8;
+            roundIndex = 0;
+            roundCorrectTotal = 0;
+            roundXpEarned = 0;
+
+            if (type === 'builder') {
+                // انتخاب جملات برای پازل جمله‌ساز
+                let pool = sentencePuzzleBank.filter(s => selectedTopic === 'all' || s.category === selectedTopic);
+                if (pool.length < 4) pool = [...sentencePuzzleBank];
+                gameRounds = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+            } else {
+                // انتخاب کلمات برای چالش شنیداری و شکار کلمات
+                const shuffled = [...wordPool].sort(() => Math.random() - 0.5).slice(0, TOTAL_ROUNDS);
+                gameRounds = shuffled.map(target => {
+                    const distractors = wordPool
+                        .filter(w => w.id !== target.id)
+                        .sort(() => Math.random() - 0.5)
+                        .slice(0, 3);
+                    const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+                    return { target, options };
+                });
+            }
+
+            document.getElementById('gamesLobbyView').classList.add('hidden');
+            document.getElementById('gameSummaryView').classList.add('hidden');
+            document.getElementById('activeGameArea').classList.remove('hidden');
+
+            renderGameRound();
+        }
+
+        function replaySameGame() {
+            launchGame(activeGameType);
+        }
+
+        function quitGameToLobby() {
+            document.getElementById('activeGameArea').classList.add('hidden');
+            document.getElementById('gameSummaryView').classList.add('hidden');
+            document.getElementById('gamesLobbyView').classList.remove('hidden');
+        }
+
+        function renderGameRound() {
+            roundAnswered = false;
+            const total = gameRounds.length;
+            const current = gameRounds[roundIndex];
+
+            document.getElementById('gameCounterLabel').textContent = `مرحله ${toFa(roundIndex + 1)} از ${toFa(total)}`;
+            document.getElementById('gameCurrentXpLabel').textContent = `⭐ ${toFa(roundXpEarned)} XP`;
+            document.getElementById('gameBarFill').style.width = `${Math.max(10, (roundIndex / total) * 100)}%`;
+
+            document.getElementById('gameRoundFeedback').classList.add('hidden');
+            document.getElementById('gameNextRoundBtn').classList.add('hidden');
+
+            const qContent = document.getElementById('gameQuestionContent');
+            const mcArea = document.getElementById('gameMultipleChoiceArea');
+            const builderArea = document.getElementById('sentenceBuilderArea');
+
+            if (activeGameType === 'builder') {
+                mcArea.classList.add('hidden');
+                builderArea.classList.remove('hidden');
+                document.getElementById('checkBuilderBtn').classList.remove('hidden');
+                document.getElementById('gameInstructionBadge').textContent = '🧩 کلمه‌های اسپانیایی را به ترتیب درست بچین:';
+
+                qContent.innerHTML = `
+                    <div class="text-lg sm:text-xl font-black text-indigo-900 bg-indigo-50 py-3 px-4 rounded-2xl border border-indigo-200">
+                        « ${current.fa} »
+                    </div>
+                `;
+
+                selectedTileIndices = [];
+                currentShuffledTiles = [...current.words].sort(() => Math.random() - 0.5);
+                // اطمینان از اینکه ترتیب اولیه تصادفی کاملاً مشابه جواب نباشد
+                if (currentShuffledTiles.join(' ') === current.words.join(' ') && currentShuffledTiles.length > 1) {
+                    [currentShuffledTiles[0], currentShuffledTiles[1]] = [currentShuffledTiles[1], currentShuffledTiles[0]];
+                }
+                renderSentenceBuilderTiles();
+
+            } else if (activeGameType === 'listening') {
+                builderArea.classList.add('hidden');
+                mcArea.classList.remove('hidden');
+                mcArea.innerHTML = '';
+                document.getElementById('gameInstructionBadge').textContent = '🎧 به صدای اسپانیایی گوش بده و معنی درست را بزن:';
+
+                const safeEs = current.target.es.replace(/'/g, "\\'");
+                qContent.innerHTML = `
+                    <div class="flex items-center justify-center gap-3 my-2">
+                        <button onclick="speakEs('${safeEs}', 0.95)" class="btn-3d w-20 h-20 rounded-3xl bg-sky-500 text-white text-4xl flex items-center justify-center shadow-md">
+                            🔊
+                        </button>
+                        <button onclick="speakEs('${safeEs}', 0.6)" class="btn-3d px-3.5 py-2.5 rounded-2xl bg-amber-300 text-amber-950 font-black text-xs flex flex-col items-center">
+                            <span class="text-xl">🐢</span>
+                            <span>آهسته</span>
+                        </button>
+                    </div>
+                `;
+                setTimeout(() => speakEs(current.target.es, 0.95), 250);
+
+                current.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.dataset.id = opt.id;
+                    btn.className = 'btn-3d p-3.5 rounded-2xl bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 font-black text-sm sm:text-base text-slate-800';
+                    btn.textContent = opt.fa;
+                    btn.onclick = () => checkMcAnswer(opt.id);
+                    mcArea.appendChild(btn);
+                });
+
+            } else {
+                // شکار کلمات (نمایش فارسی -> انتخاب اسپانیایی)
+                builderArea.classList.add('hidden');
+                mcArea.classList.remove('hidden');
+                mcArea.innerHTML = '';
+                document.getElementById('gameInstructionBadge').textContent = '🎯 معادل اسپانیایی این عبارت کدام است؟';
+
+                qContent.innerHTML = `
+                    <div class="text-xl sm:text-2xl font-black text-slate-800 bg-emerald-50 py-3.5 px-4 rounded-2xl border border-emerald-200">
+                        ${current.target.fa}
+                    </div>
+                `;
+
+                current.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.dataset.id = opt.id;
+                    btn.className = 'btn-3d p-3 rounded-2xl bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 flex flex-col items-center justify-center';
+                    btn.innerHTML = `
+                        <span class="text-base sm:text-lg font-black text-indigo-800 dir-ltr">${opt.es}</span>
+                        <span class="text-[11px] font-bold text-slate-500">(${opt.pron})</span>
+                    `;
+                    btn.onclick = () => {
+                        speakEs(opt.es, 0.95);
+                        checkMcAnswer(opt.id);
+                    };
+                    mcArea.appendChild(btn);
+                });
+            }
+        }
+
+        function checkMcAnswer(selectedId) {
+            if (roundAnswered) return;
+            roundAnswered = true;
+
+            const current = gameRounds[roundIndex];
+            const isRight = (selectedId === current.target.id);
+            const allBtns = document.querySelectorAll('#gameMultipleChoiceArea button');
+            const fb = document.getElementById('gameRoundFeedback');
+
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.id === current.target.id) {
+                    btn.className = 'p-3.5 rounded-2xl bg-emerald-500 border-2 border-emerald-600 text-white font-black text-sm sm:text-base shadow-md';
+                    btn.querySelectorAll('span').forEach(s => s.classList.add('text-white'));
+                } else if (btn.dataset.id === selectedId && !isRight) {
+                    btn.className = 'p-3.5 rounded-2xl bg-rose-500 border-2 border-rose-600 text-white font-black text-sm sm:text-base animate-shake';
+                    btn.querySelectorAll('span').forEach(s => s.classList.add('text-white'));
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            fb.classList.remove('hidden');
+            if (isRight) {
+                playSuccess();
+                roundCorrectTotal++;
+                roundXpEarned += 15;
+                document.getElementById('gameCurrentXpLabel').textContent = `⭐ ${toFa(roundXpEarned)} XP`;
+                fb.className = 'mt-4 p-3 rounded-2xl font-black text-sm bg-emerald-100 text-emerald-800 border border-emerald-300 animate-pop';
+                fb.textContent = `🎉 ¡Muy bien! آفرین کیان! «${current.target.es}» = «${current.target.fa}»`;
+                setTimeout(() => {
+                    if (roundAnswered) advanceGameRound();
+                }, 1350);
+            } else {
+                playError();
+                fb.className = 'mt-4 p-3 rounded-2xl font-black text-sm bg-rose-100 text-rose-800 border border-rose-300 animate-pop';
+                fb.innerHTML = `پاسخ درست: <span class="text-emerald-700 font-black">${current.target.es}</span> (${current.target.fa})`;
+                document.getElementById('gameNextRoundBtn').classList.remove('hidden');
+            }
+        }
+
+        // توابع بازی پازل جمله‌ساز
+        function renderSentenceBuilderTiles() {
+            const slotsBox = document.getElementById('builderAnswerSlots');
+            const bankBox = document.getElementById('builderWordBank');
+            slotsBox.innerHTML = '';
+            bankBox.innerHTML = '';
+
+            if (selectedTileIndices.length === 0) {
+                slotsBox.innerHTML = '<span class="text-xs text-indigo-400 font-bold">روی کلمه‌های پایین بزن تا اینجا چیده شوند...</span>';
+            } else {
+                selectedTileIndices.forEach((tileIdx, pos) => {
+                    const chip = document.createElement('button');
+                    chip.className = 'btn-3d bg-indigo-600 text-white px-3.5 py-2 rounded-xl font-black text-base';
+                    chip.textContent = currentShuffledTiles[tileIdx];
+                    chip.onclick = () => {
+                        if (roundAnswered) return;
+                        playTone(400, 0.05, 'sine');
+                        selectedTileIndices.splice(pos, 1);
+                        renderSentenceBuilderTiles();
+                    };
+                    slotsBox.appendChild(chip);
+                });
+            }
+
+            currentShuffledTiles.forEach((word, idx) => {
+                const isUsed = selectedTileIndices.includes(idx);
+                const btn = document.createElement('button');
+                btn.disabled = isUsed;
+                btn.className = isUsed
+                    ? 'px-3.5 py-2 rounded-xl font-black text-base bg-slate-200 text-slate-400 opacity-40'
+                    : 'btn-3d px-3.5 py-2 rounded-xl font-black text-base bg-white border-2 border-amber-300 text-slate-800 hover:bg-amber-50';
+                btn.textContent = word;
+                btn.onclick = () => {
+                    if (roundAnswered || isUsed) return;
+                    playTone(560, 0.06, 'sine');
+                    speakEs(word, 0.95);
+                    selectedTileIndices.push(idx);
+                    renderSentenceBuilderTiles();
+                };
+                bankBox.appendChild(btn);
+            });
+        }
+
+        function verifySentenceBuilder() {
+            if (roundAnswered || selectedTileIndices.length === 0) return;
+            roundAnswered = true;
+
+            const current = gameRounds[roundIndex];
+            const userSentence = selectedTileIndices.map(i => currentShuffledTiles[i]).join(' ');
+            const targetSentence = current.words.join(' ');
+            const isCorrect = (userSentence === targetSentence);
+
+            document.getElementById('checkBuilderBtn').classList.add('hidden');
+            const fb = document.getElementById('gameRoundFeedback');
+            fb.classList.remove('hidden');
+
+            speakEs(targetSentence, 0.9);
+
+            if (isCorrect) {
+                playSuccess();
+                roundCorrectTotal++;
+                roundXpEarned += 20;
+                document.getElementById('gameCurrentXpLabel').textContent = `⭐ ${toFa(roundXpEarned)} XP`;
+                fb.className = 'mt-4 p-3 rounded-2xl font-black text-sm bg-emerald-100 text-emerald-800 border border-emerald-300 animate-pop';
+                fb.textContent = `🌟 ¡Excelente! جمله کاملاً درست ساخته شد! (+۲۰ XP)`;
+                setTimeout(() => {
+                    if (roundAnswered) advanceGameRound();
+                }, 1700);
+            } else {
+                playError();
+                fb.className = 'mt-4 p-3 rounded-2xl font-black text-sm bg-rose-100 text-rose-800 border border-rose-300 animate-pop';
+                fb.innerHTML = `ترتیب درست جمله:<div class="text-base font-black text-emerald-700 dir-ltr mt-1">${targetSentence}</div>`;
+                document.getElementById('gameNextRoundBtn').classList.remove('hidden');
+            }
+        }
+
+        function advanceGameRound() {
+            roundIndex++;
+            if (roundIndex < gameRounds.length) {
+                renderGameRound();
+            } else {
+                finishGameSession();
+            }
+        }
+
+        function finishGameSession() {
+            document.getElementById('activeGameArea').classList.add('hidden');
+            document.getElementById('gameSummaryView').classList.remove('hidden');
+
+            addXp(roundXpEarned);
+            document.getElementById('summaryCorrectText').textContent = `${toFa(roundCorrectTotal)} از ${toFa(gameRounds.length)}`;
+            document.getElementById('summaryXpText').textContent = `+${toFa(roundXpEarned)} XP`;
+
+            if (roundCorrectTotal / gameRounds.length >= 0.7) {
+                document.getElementById('summaryEmoji').textContent = '🏆';
+                document.getElementById('summaryTitle').textContent = '¡Fantástico Kian! قهرمان شدی!';
+                playFanfare();
+                launchConfetti();
+            } else {
+                document.getElementById('summaryEmoji').textContent = '⭐';
+                document.getElementById('summaryTitle').textContent = 'تلاش خیلی خوبی بود!';
+                playSuccess();
+            }
+        }
+
+        // =================================================
+        // ۹. منطق بخش پروفایل و پیشرفت من
+        // =================================================
+        function renderProfileView() {
+            const info = getLevelInfo(appState.xp);
+            document.getElementById('profileLevelTitle').textContent = `سطح ${toFa(info.level)}: ${info.title}`;
+            document.getElementById('profileTotalXp').textContent = `مجموع امتیاز: ${toFa(appState.xp)} XP`;
+            document.getElementById('profileNextLevelXp').textContent = `${toFa(appState.xp)} / ${toFa(info.nextLevelXp)} XP`;
+            document.getElementById('profileXpBar').style.width = `${Math.max(5, info.progressPct)}%`;
+
+            let totalWordsAll = 0;
+            lessonsDatabase.forEach(c => totalWordsAll += c.items.length);
+
+            document.getElementById('statMasteredCount').textContent = `${toFa(appState.learned.size)} / ${toFa(totalWordsAll)}`;
+            document.getElementById('statStreakCount').textContent = `${toFa(appState.streak)} روز`;
+
+            // رندر مدال‌ها
+            const badgesGrid = document.getElementById('badgesGrid');
+            badgesGrid.innerHTML = '';
+            let unlockedCount = 0;
+
+            badgesList.forEach(b => {
+                const unlocked = b.check(appState);
+                if (unlocked) unlockedCount++;
+                const card = document.createElement('div');
+                card.className = `p-3 rounded-2xl border-2 text-center transition-all ${
+                    unlocked
+                    ? 'bg-amber-50 border-amber-300 shadow-sm'
+                    : 'bg-slate-50 border-slate-200 opacity-50 grayscale'
+                }`;
+                card.innerHTML = `
+                    <div class="text-3xl mb-1">${b.icon}</div>
+                    <div class="font-black text-xs text-slate-800">${b.title}</div>
+                    <div class="text-[10px] font-bold text-slate-500 mt-0.5">${b.desc}</div>
+                `;
+                badgesGrid.appendChild(card);
+            });
+            document.getElementById('statBadgesCount').textContent = `${toFa(unlockedCount)} / ${toFa(badgesList.length)}`;
+
+            // پیشرفت هر درس
+            const catList = document.getElementById('categoryProgressList');
+            catList.innerHTML = '';
+            lessonsDatabase.forEach(cat => {
+                const learnedCount = cat.items.filter(i => appState.learned.has(i.id)).length;
+                const pct = Math.round((learnedCount / cat.items.length) * 100);
+                const row = document.createElement('div');
+                row.innerHTML = `
+                    <div class="flex justify-between text-xs font-extrabold mb-1">
+                        <span>${cat.emoji} ${cat.title}</span>
+                        <span class="text-slate-500">${toFa(learnedCount)} از ${toFa(cat.items.length)}</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-emerald-500 rounded-full" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                catList.appendChild(row);
+            });
+        }
+
+        function exportProgressText() {
+            const summary = `گزارش پیشرفت اسپانیایی کیان 🇪🇸\nسطح: ${getLevelInfo(appState.xp).level} | امتیاز: ${appState.xp} XP | کلمات یادگرفته: ${appState.learned.size}`;
+            const textarea = document.createElement('textarea');
+            textarea.value = summary;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const msg = document.getElementById('profileActionMsg');
+            msg.textContent = '✅ گزارش پیشرفت کیان در حافظه گوشی کپی شد!';
+            msg.classList.remove('hidden');
+            setTimeout(() => msg.classList.add('hidden'), 3000);
+        }
+
+        let resetConfirmStep = false;
+        function confirmResetProgress() {
+            const msg = document.getElementById('profileActionMsg');
+            if (!resetConfirmStep) {
+                resetConfirmStep = true;
+                msg.textContent = '⚠️ برای پاک کردن کامل امتیازها، دوباره روی دکمه بزن!';
+                msg.className = 'text-center text-xs font-bold text-rose-600 pt-1';
+                setTimeout(() => { resetConfirmStep = false; }, 4000);
+            } else {
+                appState.xp = 0;
+                appState.learned = new Set();
+                appState.streak = 1;
+                saveAppState();
+                renderProfileView();
+                renderLessonCards();
+                resetConfirmStep = false;
+                msg.textContent = '🔄 پیشرفت به حالت اولیه بازگشت.';
+                msg.className = 'text-center text-xs font-bold text-emerald-600 pt-1';
+            }
+        }
+
+        // مودال راهنمای نصب
+        function openInstallModal() {
+            document.getElementById('installModal').classList.remove('hidden');
+        }
+        function closeInstallModal() {
+            document.getElementById('installModal').classList.add('hidden');
+        }
+
+        // =================================================
+        // ۱۰. راه‌اندازی اولیه اپلیکیشن
+        // =================================================
+        window.onload = function () {
+            initVoices();
+            loadAppState();
+            renderCategoriesBar();
+            renderLessonCards();
+            renderDialoguesSection();
+        };
+    </script>
+</body>
+</html>
