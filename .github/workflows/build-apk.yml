@@ -1,0 +1,56 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Prepare web assets in www
+        run: |
+          mkdir -p www
+          for f in index.html manifest.json icon-192.png icon-512.png; do
+            [ -f "$f" ] && cp "$f" "www/$f" || true
+          done
+
+      - name: Install Capacitor and initialize Android project
+        run: |
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npx cap init "Español para Kian" "com.spanishkian.app" --web-dir www
+          npx cap add android
+          npx cap copy android
+
+      - name: Remove google-services plugin if present
+        run: |
+          find android -name "*.gradle*" -type f -exec sed -i '/google-services/d' {} +
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spanish-kian-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
