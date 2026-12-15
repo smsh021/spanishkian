@@ -1,3 +1,6 @@
+New-Item -ItemType Directory -Force -Path "C:\Users\drsad\spanishkian\.github\workflows" | Out-Null
+
+@'
 name: Build Android APK
 
 on:
@@ -18,7 +21,8 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Setup Java
+      - name: Setup Java 21
+        id: setup_java
         uses: actions/setup-java@v4
         with:
           distribution: "temurin"
@@ -48,14 +52,22 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          export JAVA_HOME="$JAVA_HOME_21_X64"
-          java -version
+          JDK21_PATH="${JAVA_HOME_21_X64:-${JAVA_HOME_21:-${JAVA_HOME}}}"
+          if [ ! -x "$JDK21_PATH/bin/javac" ]; then
+            JDK21_PATH=$(dirname $(dirname $(find /usr/lib/jvm /opt -name "javac" 2>/dev/null | grep -E "21|temurin" | head -n 1)))
+          fi
+          echo "Using JDK21_PATH=$JDK21_PATH"
+          export JAVA_HOME="$JDK21_PATH"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          "$JAVA_HOME/bin/java" -version
+          "$JAVA_HOME/bin/javac" -version
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug -Dorg.gradle.java.home="$JAVA_HOME" --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: spanish-kian-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+'@ | Tee-Object -FilePath "C:\Users\drsad\spanishkian\.github\workflows\build-apk.yml" | Set-Clipboard
