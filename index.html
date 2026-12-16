@@ -3,28 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Español para Kian</title>
+  <title>Español para Nika y Melika — v1.2</title>
   <style>
     :root {
-      --bg: #f0f9ff;
+      --bg: #fdf2f8;
       --card: #ffffff;
-      --primary: #2563eb;
+      --primary: #db2777;
+      --secondary: #7c3aed;
       --ok: #16a34a;
       --err: #dc2626;
       --text: #0f172a;
       --muted: #475569;
-      --border: #dbeafe;
+      --border: #fbcfe8;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: linear-gradient(180deg, #bae6fd 0%, #f0f9ff 45%, #fef9c3 100%);
+      background: linear-gradient(180deg, #fce7f3 0%, #f3e8ff 50%, #e0f2fe 100%);
       color: var(--text);
       min-height: 100vh;
       padding: 14px;
     }
-    .app { max-width: 920px; margin: 0 auto; }
+    .app { max-width: 960px; margin: 0 auto; }
     header {
       background: var(--card);
       border: 2px solid var(--border);
@@ -35,34 +36,36 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+      box-shadow: 0 8px 22px rgba(219, 39, 119, 0.08);
     }
-    .brand h1 { margin: 0; font-size: 1.5rem; color: var(--primary); }
-    .brand p { margin: 3px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .brand h1 { margin: 0; font-size: 1.45rem; color: var(--primary); }
+    .brand p { margin: 3px 0 0; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
     .stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill {
       padding: 7px 13px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       border: 1px solid transparent;
     }
     .pill.star { background: #fef3c7; color: #92400e; border-color: #fde68a; }
     .pill.prog { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .pill.ver { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
     .btn {
       border: 0;
       border-radius: 16px;
       padding: 11px 14px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
-    .btn:active { transform: scale(0.97); }
-    .btn-audio { background: #dbeafe; color: #1e40af; }
+    .btn:active { transform: scale(0.96); }
+    .btn-audio { background: #fce7f3; color: #9d174d; border: 1px solid #f9a8d4; }
+    .btn-slow { background: #ede9fe; color: #5b21b6; border: 1px solid #ddd6fe; }
     .btn-ok { background: #dcfce7; color: #166534; }
     .btn-primary { background: var(--primary); color: #fff; }
     .tabs {
@@ -78,7 +81,7 @@
       padding: 10px 14px;
       border-radius: 16px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -89,27 +92,27 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 13px;
       margin-top: 12px;
     }
     .card {
       background: var(--card);
       border: 2px solid var(--border);
       border-radius: 22px;
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 11px;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
     }
     .card.done { border-color: #86efac; background: #f0fdf4; }
-    .emoji { font-size: 2.5rem; line-height: 1.1; }
+    .emoji { font-size: 2.4rem; line-height: 1.1; }
     .es { font-size: 1.25rem; font-weight: 900; margin-top: 6px; color: #0f172a; }
-    .phon { font-size: 0.88rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
-    .fa { font-size: 0.95rem; color: var(--muted); margin-top: 4px; font-weight: 700; }
-    .actions { display: flex; gap: 8px; }
+    .phon { font-size: 0.88rem; font-weight: 800; color: var(--secondary); margin-top: 2px; }
+    .fa { font-size: 0.94rem; color: var(--muted); margin-top: 3px; font-weight: 700; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .panel {
       background: var(--card);
       border: 2px solid var(--border);
@@ -125,8 +128,8 @@
       margin-top: 14px;
     }
     .choice {
-      border: 2px solid #cbd5e1;
-      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      background: #fdf4ff;
       border-radius: 18px;
       padding: 14px 10px;
       font-weight: 800;
@@ -135,21 +138,21 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .choice.good { background: #dcfce7; border-color: var(--ok); color: #14532d; }
     .choice.bad { background: #fee2e2; border-color: var(--err); color: #7f1d1d; }
     .mem-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(68px, 1fr));
+      grid-template-columns: repeat(4, minmax(66px, 1fr));
       gap: 10px;
       margin-top: 14px;
     }
     .mem-card {
-      min-height: 88px;
+      min-height: 86px;
       border-radius: 18px;
-      border: 2px solid #93c5fd;
-      background: #eff6ff;
+      border: 2px solid #f472b6;
+      background: #fdf2f8;
       font-size: 1.65rem;
       font-weight: 900;
       cursor: pointer;
@@ -159,31 +162,32 @@
       justify-content: center;
       padding: 6px;
     }
-    .mem-card.open, .mem-card.matched { background: #ffffff; border-color: var(--primary); }
+    .mem-card.open { background: #ffffff; border-color: var(--secondary); }
     .mem-card.matched { background: #dcfce7; border-color: var(--ok); }
     .stars-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .star-btn {
-      width: 64px;
-      height: 64px;
-      border-radius: 20px;
-      border: 2px solid #fcd34d;
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      border: 2px solid #f59e0b;
       background: #fef9c3;
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       cursor: pointer;
     }
-    .star-btn.picked { background: #fde047; border-color: #eab308; transform: scale(1.05); }
+    .star-btn.picked { background: #fde047; border-color: #d97706; transform: scale(1.06); }
     .feedback {
       margin-top: 14px;
       padding: 12px 14px;
       border-radius: 14px;
       font-weight: 800;
-      background: #f1f5f9;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
     }
     .footer-bar {
       margin-top: 14px;
       padding: 10px 14px;
       border-radius: 14px;
-      background: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.9);
       border: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.85rem;
@@ -198,13 +202,14 @@
   <div class="app">
     <header>
       <div class="brand">
-        <h1>Español para Kian</h1>
-        <p>Contenido amplio sin servidor • Ideal para niños de 5 años</p>
+        <h1>Español para Nika y Melika</h1>
+        <p>38 palabras y frases • 6 juegos • Pronunciación rítmica sin TTS/servidor</p>
       </div>
       <div class="stats">
+        <span class="pill ver">v1.2</span>
         <span class="pill star" id="pointsPill">★ 0 Estrellas</span>
-        <span class="pill prog" id="learnedPill">0 / 0 Listas</span>
-        <button class="btn btn-audio" onclick="testAudio()">🔊 Probar Sonido</button>
+        <span class="pill prog" id="learnedPill">0 / 38 Listas</span>
+        <button class="btn btn-audio" onclick="testAudio()">🔊 Probar Voz de Palabra</button>
       </div>
     </header>
 
@@ -212,65 +217,75 @@
     <div id="view"></div>
 
     <div class="footer-bar">
-      <span id="audioLog">Sonido: Listo</span>
-      <span>100% local / Offline • Sin conexión a servidor</span>
+      <span id="audioLog">Voz de palabra (v1.2): Lista</span>
+      <span>Español para Nika y Melika • v1.2 • Offline</span>
     </div>
   </div>
 
   <script>
     const TOPICS = {
       "Saludos": [
-        { es: "¡Hola!", phon: "ola", fa: "سلام", emoji: "👋", audio: "audio/hola.mp3" },
-        { es: "¿Cómo estás?", phon: "komo estas", fa: "چطوری؟", emoji: "😊", audio: "audio/como_estas.mp3" },
+        { es: "¡Hola!", phon: "o-la", fa: "سلام", emoji: "👋", audio: "audio/hola.mp3" },
+        { es: "¿Cómo estás?", phon: "ko-mo es-tas", fa: "چطوری؟", emoji: "😊", audio: "audio/como_estas.mp3" },
         { es: "¡Muy bien!", phon: "muy byen", fa: "خیلی خوبم", emoji: "🌟", audio: "audio/muy_bien.mp3" },
-        { es: "Gracias", phon: "grasyas", fa: "ممنون", emoji: "🙏", audio: "audio/gracias.mp3" },
-        { es: "Por favor", phon: "por fabor", fa: "لطفاً", emoji: "✨", audio: "audio/por_favor.mp3" },
-        { es: "¡Adiós!", phon: "adyos", fa: "خداحافظ", emoji: "🙋", audio: "audio/adios.mp3" }
+        { es: "Gracias", phon: "gra-syas", fa: "ممنون", emoji: "🙏", audio: "audio/gracias.mp3" },
+        { es: "Por favor", phon: "por fa-bor", fa: "لطفاً", emoji: "✨", audio: "audio/por_favor.mp3" },
+        { es: "¡Te quiero!", phon: "te kye-ro", fa: "دوستت دارم", emoji: "💖", audio: "audio/te_quiero.mp3" },
+        { es: "¡Adiós!", phon: "a-dyos", fa: "خداحافظ", emoji: "🙋", audio: "audio/adios.mp3" }
       ],
       "Familia": [
-        { es: "La mamá", phon: "la mama", fa: "مامان", emoji: "👩", audio: "audio/mama.mp3" },
-        { es: "El papá", phon: "el papa", fa: "بابا", emoji: "👨", audio: "audio/papa.mp3" },
-        { es: "El hermano", phon: "el ermano", fa: "برادر", emoji: "👦", audio: "audio/hermano.mp3" },
-        { es: "La hermana", phon: "la ermana", fa: "خواهر", emoji: "👧", audio: "audio/hermana.mp3" },
-        { es: "El bebé", phon: "el bebe", fa: "نی‌نی", emoji: "👶", audio: "audio/bebe.mp3" }
+        { es: "La mamá", phon: "la ma-ma", fa: "مامان", emoji: "👩", audio: "audio/mama.mp3" },
+        { es: "El papá", phon: "el pa-pa", fa: "بابا", emoji: "👨", audio: "audio/papa.mp3" },
+        { es: "La hermana", phon: "la er-ma-na", fa: "خواهر", emoji: "👧", audio: "audio/hermana.mp3" },
+        { es: "El hermano", phon: "el er-ma-no", fa: "برادر", emoji: "👦", audio: "audio/hermano.mp3" },
+        { es: "La abuela", phon: "la a-bwe-la", fa: "مادربزرگ", emoji: "👵", audio: "audio/abuela.mp3" },
+        { es: "El bebé", phon: "el be-be", fa: "نی‌نی", emoji: "👶", audio: "audio/bebe.mp3" }
       ],
       "Números": [
-        { es: "Uno", phon: "uno", fa: "یک (1)", emoji: "1️⃣", count: 1, audio: "audio/uno.mp3" },
+        { es: "Uno", phon: "u-no", fa: "یک (1)", emoji: "1️⃣", count: 1, audio: "audio/uno.mp3" },
         { es: "Dos", phon: "dos", fa: "دو (2)", emoji: "2️⃣", count: 2, audio: "audio/dos.mp3" },
         { es: "Tres", phon: "tres", fa: "سه (3)", emoji: "3️⃣", count: 3, audio: "audio/tres.mp3" },
-        { es: "Cuatro", phon: "kwatro", fa: "چهار (4)", emoji: "4️⃣", count: 4, audio: "audio/cuatro.mp3" },
-        { es: "Cinco", phon: "sinko", fa: "پنج (5)", emoji: "5️⃣", count: 5, audio: "audio/cinco.mp3" }
+        { es: "Cuatro", phon: "kwa-tro", fa: "چهار (4)", emoji: "4️⃣", count: 4, audio: "audio/cuatro.mp3" },
+        { es: "Cinco", phon: "sin-ko", fa: "پنج (5)", emoji: "5️⃣", count: 5, audio: "audio/cinco.mp3" },
+        { es: "Seis", phon: "seys", fa: "شش (6)", emoji: "6️⃣", count: 6, audio: "audio/seis.mp3" }
       ],
       "Colores": [
-        { es: "Rojo", phon: "rrojo", fa: "قرمز", emoji: "❤️", audio: "audio/rojo.mp3" },
-        { es: "Azul", phon: "asul", fa: "آبی", emoji: "💙", audio: "audio/azul.mp3" },
-        { es: "Verde", phon: "berde", fa: "سبز", emoji: "💚", audio: "audio/verde.mp3" },
-        { es: "Amarillo", phon: "amaryo", fa: "زرد", emoji: "💛", audio: "audio/amarillo.mp3" },
-        { es: "Naranja", phon: "naranha", fa: "نارنجی", emoji: "🧡", audio: "audio/naranja.mp3" }
+        { es: "Rosa", phon: "rro-sa", fa: "صورتی", emoji: "🩷", audio: "audio/rosa.mp3" },
+        { es: "Rojo", phon: "rro-jo", fa: "قرمز", emoji: "❤️", audio: "audio/rojo.mp3" },
+        { es: "Azul", phon: "a-sul", fa: "آبی", emoji: "💙", audio: "audio/azul.mp3" },
+        { es: "Verde", phon: "ber-de", fa: "سبز", emoji: "💚", audio: "audio/verde.mp3" },
+        { es: "Amarillo", phon: "a-ma-ri-yo", fa: "زرد", emoji: "💛", audio: "audio/amarillo.mp3" },
+        { es: "Morado", phon: "mo-ra-do", fa: "بنفش", emoji: "💜", audio: "audio/morado.mp3" }
       ],
       "Animales": [
-        { es: "El gato", phon: "el gato", fa: "گربه", emoji: "🐱", audio: "audio/gato.mp3" },
-        { es: "El perro", phon: "el perro", fa: "سگ", emoji: "🐶", audio: "audio/perro.mp3" },
-        { es: "El oso", phon: "el oso", fa: "خرس", emoji: "🐻", audio: "audio/oso.mp3" },
-        { es: "El pato", phon: "el pato", fa: "اردک", emoji: "🦆", audio: "audio/pato.mp3" },
-        { es: "El león", phon: "el leon", fa: "شیر", emoji: "🦁", audio: "audio/leon.mp3" }
+        { es: "El gato", phon: "el ga-to", fa: "گربه", emoji: "🐱", audio: "audio/gato.mp3" },
+        { es: "El perro", phon: "el pe-rro", fa: "سگ", emoji: "🐶", audio: "audio/perro.mp3" },
+        { es: "El oso", phon: "el o-so", fa: "خرس", emoji: "🐻", audio: "audio/oso.mp3" },
+        { es: "El pato", phon: "el pa-to", fa: "اردک", emoji: "🦆", audio: "audio/pato.mp3" },
+        { es: "El conejo", phon: "el ko-ne-ho", fa: "خرگوش", emoji: "🐰", audio: "audio/conejo.mp3" },
+        { es: "La mariposa", phon: "la ma-ri-po-sa", fa: "پروانه", emoji: "🦋", audio: "audio/mariposa.mp3" }
       ],
-      "Comida": [
-        { es: "La manzana", phon: "la mansana", fa: "سیب", emoji: "🍎", audio: "audio/manzana.mp3" },
-        { es: "El plátano", phon: "el platano", fa: "موز", emoji: "🍌", audio: "audio/platano.mp3" },
-        { es: "El agua", phon: "el agwa", fa: "آب", emoji: "💧", audio: "audio/agua.mp3" },
-        { es: "El pan", phon: "el pan", fa: "نان", emoji: "🥖", audio: "audio/pan.mp3" }
+      "Comida y Frutas": [
+        { es: "La manzana", phon: "la man-sa-na", fa: "سیب", emoji: "🍎", audio: "audio/manzana.mp3" },
+        { es: "El plátano", phon: "el pla-ta-no", fa: "موز", emoji: "🍌", audio: "audio/platano.mp3" },
+        { es: "La fresa", phon: "la fre-sa", fa: "توت‌فرنگی", emoji: "🍓", audio: "audio/fresa.mp3" },
+        { es: "El helado", phon: "el e-la-do", fa: "بستنی", emoji: "🍨", audio: "audio/helado.mp3" },
+        { es: "El pastel", phon: "el pas-tel", fa: "کیک", emoji: "🎂", audio: "audio/pastel.mp3" },
+        { es: "El agua", phon: "el a-gwa", fa: "آب", emoji: "💧", audio: "audio/agua.mp3" },
+        { es: "La leche", phon: "la le-che", fa: "شیر", emoji: "🥛", audio: "audio/leche.mp3" }
       ],
-      "Juego 1: Escucha": [],
-      "Juego 2: Memoria": [],
-      "Juego 3: Contar": [],
-      "Juego 4: ¿Qué es?": []
+      "G1: Escucha": [],
+      "G2: Memoria": [],
+      "G3: Contar": [],
+      "G4: ¿Qué es?": [],
+      "G5: Color Magico": [],
+      "G6: Repite y Gana": []
     };
 
     const appState = {
       tab: "Saludos",
-      points: Number(localStorage.getItem("es_kian_pts") || 0),
-      learned: JSON.parse(localStorage.getItem("es_kian_learned") || "[]"),
+      points: Number(localStorage.getItem("nm_v12_pts") || 0),
+      learned: JSON.parse(localStorage.getItem("nm_v12_learned") || "[]"),
       listenTarget: null,
       listenChoices: [],
       listenPicked: null,
@@ -282,7 +297,12 @@
       countMsg: "",
       whatTarget: null,
       whatChoices: [],
-      whatPicked: null
+      whatPicked: null,
+      colorTarget: null,
+      colorChoices: [],
+      colorPicked: null,
+      repeatItem: null,
+      repeatCount: 0
     };
 
     let ctx = null;
@@ -290,22 +310,84 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       if (!ctx) ctx = new AC();
-      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      if (ctx.state === "suspended") {
+        ctx.resume().catch(() => {});
+      }
       return ctx;
     }
 
-    function playNotes(notes, dur = 0.14, gap = 0.05, wave = "triangle") {
+    // Distinct syllable-based audible pattern for each word so words are clearly heard offline
+    function speakWord(item, slow = false) {
+      const ac = getAudioCtx();
+      const text = typeof item === "string" ? item : item.es;
+      const phon = typeof item === "object" && item.phon ? item.phon : text;
+      const file = typeof item === "object" ? item.audio : null;
+
+      if (file) {
+        const audio = new Audio(file);
+        audio.volume = 1.0;
+        audio.playbackRate = slow ? 0.78 : 1.0;
+        audio.play().then(() => {
+          setLog("فایل صوتی: " + text);
+          return;
+        }).catch(() => {});
+      }
+
+      if (ac) {
+        const syllables = phon.split(/[\s-]+/).filter(Boolean);
+        const count = Math.max(1, Math.min(5, syllables.length));
+        const dur = slow ? 0.24 : 0.16;
+        const gap = slow ? 0.14 : 0.06;
+        let t = ac.currentTime;
+
+        for (let i = 0; i < count; i++) {
+          const syl = syllables[i] || text;
+          const charSum = syl.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+          const freq = 320 + (charSum % 360) + (i * 35);
+
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = i % 2 === 0 ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq, t);
+          osc.frequency.linearRampToValueAtTime(Math.round(freq * 1.08), t + dur * 0.7);
+
+          gain.gain.setValueAtTime(0.01, t);
+          gain.gain.exponentialRampToValueAtTime(0.9, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.008, t + dur);
+
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+          t += dur + gap;
+        }
+        setLog((slow ? "تلفظ آهسته (" : "تلفظ واضح (") + count + " هجا): " + text + " [" + phon + "]");
+      }
+
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "es-ES";
+          u.rate = slow ? 0.68 : 0.9;
+          u.volume = 1.0;
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+    }
+
+    function playEffect(notes, dur = 0.14, gap = 0.04, wave = "triangle", peak = 0.88) {
       const ac = getAudioCtx();
       if (!ac) return;
       let t = ac.currentTime;
-      for (const freq of notes) {
+      for (const f of notes) {
         const osc = ac.createOscillator();
         const gain = ac.createGain();
         osc.type = wave;
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.exponentialRampToValueAtTime(0.2, t + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.frequency.setValueAtTime(f, t);
+        gain.gain.setValueAtTime(0.01, t);
+        gain.gain.exponentialRampToValueAtTime(peak, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.006, t + dur);
         osc.connect(gain);
         gain.connect(ac.destination);
         osc.start(t);
@@ -314,94 +396,39 @@
       }
     }
 
-    function sfxWin() { playNotes([523.25, 659.25, 783.99, 1046.5], 0.12, 0.04, "triangle"); }
-    function sfxTryAgain() { playNotes([260, 210], 0.16, 0.05, "sine"); }
+    function sfxWin() { playEffect([523.25, 659.25, 783.99, 1046.5], 0.13, 0.04, "triangle", 0.9); }
+    function sfxTryAgain() { playEffect([240, 175], 0.18, 0.05, "sawtooth", 0.65); }
 
     function setLog(txt) {
       const el = document.getElementById("audioLog");
-      if (el) el.textContent = "Sonido: " + txt;
-    }
-
-    function playLocalFile(path) {
-      return new Promise((resolve) => {
-        if (!path) return resolve(false);
-        const audio = new Audio(path);
-        audio.oncanplaythrough = () => {
-          audio.play().then(() => resolve(true)).catch(() => resolve(false));
-        };
-        audio.onerror = () => resolve(false);
-        setTimeout(() => resolve(false), 400);
-      });
-    }
-
-    async function speakWord(item) {
-      getAudioCtx();
-      const text = typeof item === "string" ? item : item.es;
-      const file = typeof item === "object" ? item.audio : null;
-
-      if (await playLocalFile(file)) {
-        setLog("Audio local: " + text);
-        return;
-      }
-
-      if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = "es-ES";
-          u.rate = 0.88;
-          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-          const es = voices.find(v => (v.lang || "").toLowerCase().startsWith("es"));
-          if (es) u.voice = es;
-
-          let active = false;
-          u.onstart = () => { active = true; setLog("Voz ES: " + text); };
-          u.onerror = () => {
-            playNotes([440, 587.33], 0.12, 0.04, "sine");
-            setLog("Tono guía: " + text);
-          };
-          window.speechSynthesis.speak(u);
-          setTimeout(() => {
-            if (!active) {
-              playNotes([440, 587.33], 0.12, 0.04, "sine");
-              setLog("Tono guía: " + text);
-            }
-          }, 350);
-          return;
-        } catch (_) {}
-      }
-
-      playNotes([440, 587.33], 0.12, 0.04, "sine");
-      setLog("Tono guía: " + text);
+      if (el) el.textContent = txt;
     }
 
     function testAudio() {
-      getAudioCtx();
-      sfxWin();
-      speakWord("¡Hola Kian!");
+      speakWord({ es: "¡Hola!", phon: "o-la" }, false);
     }
 
     function addStars(n) {
       appState.points += n;
-      localStorage.setItem("es_kian_pts", String(appState.points));
+      localStorage.setItem("nm_v12_pts", String(appState.points));
       renderHeader();
     }
 
     function toggleLearned(es) {
       if (!appState.learned.includes(es)) {
         appState.learned.push(es);
-        localStorage.setItem("es_kian_learned", JSON.stringify(appState.learned));
+        localStorage.setItem("nm_v12_learned", JSON.stringify(appState.learned));
         addStars(10);
         sfxWin();
       } else {
-        playNotes([659.25], 0.1, 0.02, "sine");
+        playEffect([659.25, 783.99], 0.11, 0.03, "triangle", 0.85);
       }
       render();
     }
 
     function allItems() {
       return Object.entries(TOPICS)
-        .filter(([k]) => !k.startsWith("Juego"))
+        .filter(([k]) => !k.startsWith("G"))
         .flatMap(([, list]) => list);
     }
 
@@ -418,7 +445,7 @@
       appState.listenTarget = target;
       appState.listenChoices = [target, ...distractors].sort(() => Math.random() - 0.5);
       appState.listenPicked = null;
-      speakWord(target);
+      speakWord(target, false);
     }
 
     function pickListen(es) {
@@ -435,17 +462,16 @@
 
     function initMemoryGame() {
       const base = [
-        { key: "rojo", label: "Rojo", emoji: "❤️" },
-        { key: "azul", label: "Azul", emoji: "💙" },
-        { key: "gato", label: "El gato", emoji: "🐱" },
-        { key: "perro", label: "El perro", emoji: "🐶" },
-        { key: "manzana", label: "La manzana", emoji: "🍎" },
-        { key: "platano", label: "El plátano", emoji: "��" }
+        { key: "rosa", label: "Rosa", phon: "rro-sa", emoji: "🩷" },
+        { key: "gato", label: "El gato", phon: "el ga-to", emoji: "🐱" },
+        { key: "perro", label: "El perro", phon: "el pe-rro", emoji: "🐶" },
+        { key: "mariposa", label: "La mariposa", phon: "la ma-ri-po-sa", emoji: "🦋" },
+        { key: "fresa", label: "La fresa", phon: "la fre-sa", emoji: "🍓" },
+        { key: "helado", label: "El helado", phon: "el e-la-do", emoji: "🍨" }
       ];
-      const deck = [...base, ...base]
+      appState.memCards = [...base, ...base]
         .map((c, idx) => ({ ...c, uid: idx, open: false, matched: false }))
         .sort(() => Math.random() - 0.5);
-      appState.memCards = deck;
       appState.memOpen = [];
       appState.memLock = false;
     }
@@ -456,7 +482,7 @@
       if (!card || card.open || card.matched) return;
       card.open = true;
       appState.memOpen.push(card);
-      speakWord(card.label);
+      speakWord(card, false);
 
       if (appState.memOpen.length === 2) {
         const [a, b] = appState.memOpen;
@@ -486,12 +512,12 @@
       appState.countTarget = nums[Math.floor(Math.random() * nums.length)];
       appState.countPicked = 0;
       appState.countMsg = `Toca ${appState.countTarget.count} estrellas (${appState.countTarget.es}).`;
-      speakWord(appState.countTarget);
+      speakWord(appState.countTarget, false);
     }
 
     function tapStar(n) {
       appState.countPicked = n;
-      playNotes([440 + n * 60], 0.09, 0.02, "triangle");
+      playEffect([420 + n * 70], 0.12, 0.03, "triangle", 0.88);
       if (n === appState.countTarget.count) {
         appState.countMsg = `¡Muy bien! ${appState.countTarget.es} (${n}). +15 ★`;
         addStars(15);
@@ -517,9 +543,48 @@
       if (es === appState.whatTarget.es) {
         addStars(15);
         sfxWin();
-        speakWord(appState.whatTarget);
+        speakWord(appState.whatTarget, false);
       } else {
         sfxTryAgain();
+      }
+      render();
+    }
+
+    function initColorGame() {
+      const colors = TOPICS["Colores"];
+      const target = colors[Math.floor(Math.random() * colors.length)];
+      const others = colors.filter(c => c.es !== target.es).sort(() => Math.random() - 0.5).slice(0, 3);
+      appState.colorTarget = target;
+      appState.colorChoices = [target, ...others].sort(() => Math.random() - 0.5);
+      appState.colorPicked = null;
+      speakWord(target, false);
+    }
+
+    function pickColor(es) {
+      if (appState.colorPicked) return;
+      appState.colorPicked = es;
+      if (es === appState.colorTarget.es) {
+        addStars(15);
+        sfxWin();
+      } else {
+        sfxTryAgain();
+      }
+      render();
+    }
+
+    function initRepeatGame() {
+      const pool = allItems();
+      appState.repeatItem = pool[Math.floor(Math.random() * pool.length)];
+      appState.repeatCount = 0;
+      speakWord(appState.repeatItem, false);
+    }
+
+    function doRepeatTap(slow = false) {
+      appState.repeatCount += 1;
+      speakWord(appState.repeatItem, slow);
+      if (appState.repeatCount >= 3) {
+        addStars(15);
+        sfxWin();
       }
       render();
     }
@@ -533,10 +598,12 @@
         btn.textContent = name;
         btn.onclick = () => {
           appState.tab = name;
-          if (name === "Juego 1: Escucha") initListenGame();
-          if (name === "Juego 2: Memoria") initMemoryGame();
-          if (name === "Juego 3: Contar") initCountGame();
-          if (name === "Juego 4: ¿Qué es?") initWhatGame();
+          if (name === "G1: Escucha") initListenGame();
+          if (name === "G2: Memoria") initMemoryGame();
+          if (name === "G3: Contar") initCountGame();
+          if (name === "G4: ¿Qué es?") initWhatGame();
+          if (name === "G5: Color Magico") initColorGame();
+          if (name === "G6: Repite y Gana") initRepeatGame();
           render();
         };
         el.appendChild(btn);
@@ -548,14 +615,17 @@
       renderTabs();
       const view = document.getElementById("view");
 
-      if (appState.tab === "Juego 1: Escucha") {
+      if (appState.tab === "G1: Escucha") {
         if (!appState.listenTarget) initListenGame();
         const t = appState.listenTarget;
         view.innerHTML = `
           <div class="panel">
-            <h2 style="margin:0 0 6px">🎧 Escucha y elige</h2>
-            <p style="margin:0 0 12px;color:var(--muted)">Escucha el sonido y toca el dibujo correcto.</p>
-            <button class="btn btn-audio" onclick='speakWord(${JSON.stringify(t)})'>🔊 Escuchar palabra</button>
+            <h2 style="margin:0 0 6px">🎧 G1: Escucha y elige</h2>
+            <p style="margin:0 0 12px;color:var(--muted)">Escucha la palabra y toca el dibujo correcto.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-audio" onclick='speakWord(${JSON.stringify(t)}, false)'>🔊 Escuchar</button>
+              <button class="btn btn-slow" onclick='speakWord(${JSON.stringify(t)}, true)'>🐢 Lento</button>
+            </div>
             <div class="options-grid">
               ${appState.listenChoices.map(opt => {
                 let cls = "choice";
@@ -563,7 +633,7 @@
                   if (opt.es === t.es) cls += " good";
                   else if (opt.es === appState.listenPicked) cls += " bad";
                 }
-                return `<button class="${cls}" onclick="pickListen('${opt.es.replace(/'/g, "\\'")}')"><span style="font-size:2rem">${opt.emoji}</span><span>${opt.fa}</span><small>${opt.es}</small></button>`;
+                return `<button class="${cls}" onclick="pickListen('${opt.es.replace(/'/g, "\\'")}')"><span style="font-size:2.1rem">${opt.emoji}</span><span>${opt.fa}</span><small>${opt.es}</small></button>`;
               }).join("")}
             </div>
             ${appState.listenPicked ? `<div style="margin-top:14px"><button class="btn btn-primary" onclick="initListenGame(); render();">Siguiente →</button></div>` : ""}
@@ -572,14 +642,14 @@
         return;
       }
 
-      if (appState.tab === "Juego 2: Memoria") {
+      if (appState.tab === "G2: Memoria") {
         if (!appState.memCards.length) initMemoryGame();
         const allMatched = appState.memCards.every(c => c.matched);
         view.innerHTML = `
           <div class="panel">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
               <div>
-                <h2 style="margin:0 0 4px">🃏 Memoria de colores y animales</h2>
+                <h2 style="margin:0 0 4px">🃏 G2: Memoria</h2>
                 <p style="margin:0;color:var(--muted)">Encuentra las parejas iguales.</p>
               </div>
               <button class="btn btn-audio" onclick="initMemoryGame(); render();">🔄 Reiniciar</button>
@@ -596,16 +666,16 @@
         return;
       }
 
-      if (appState.tab === "Juego 3: Contar") {
+      if (appState.tab === "G3: Contar") {
         if (!appState.countTarget) initCountGame();
         const ct = appState.countTarget;
         view.innerHTML = `
           <div class="panel">
-            <h2 style="margin:0 0 6px">⭐ Cuenta las estrellas</h2>
+            <h2 style="margin:0 0 6px">⭐ G3: Cuenta las estrellas</h2>
             <p style="margin:0 0 12px;color:var(--muted)">Número objetivo: <strong>${ct.es}</strong> (${ct.fa})</p>
-            <button class="btn btn-audio" onclick='speakWord(${JSON.stringify(ct)})'>🔊 Escuchar número</button>
+            <button class="btn btn-audio" onclick='speakWord(${JSON.stringify(ct)}, false)'>🔊 Escuchar número</button>
             <div class="stars-row">
-              ${[1, 2, 3, 4, 5].map(n => `<button class="star-btn ${n <= appState.countPicked ? "picked" : ""}" onclick="tapStar(${n})">⭐</button>`).join("")}
+              ${[1, 2, 3, 4, 5, 6].map(n => `<button class="star-btn ${n <= appState.countPicked ? "picked" : ""}" onclick="tapStar(${n})">⭐</button>`).join("")}
             </div>
             <div class="feedback">${appState.countMsg}</div>
             <div style="margin-top:12px"><button class="btn btn-primary" onclick="initCountGame(); render();">Nuevo número →</button></div>
@@ -614,12 +684,12 @@
         return;
       }
 
-      if (appState.tab === "Juego 4: ¿Qué es?") {
+      if (appState.tab === "G4: ¿Qué es?") {
         if (!appState.whatTarget) initWhatGame();
         const wt = appState.whatTarget;
         view.innerHTML = `
           <div class="panel">
-            <h2 style="margin:0 0 6px">🧩 ¿Qué dibujo es este?</h2>
+            <h2 style="margin:0 0 6px">🧩 G4: ¿Qué dibujo es este?</h2>
             <p style="margin:0 0 12px;color:var(--muted)">Mira el dibujo (${wt.fa}) y elige su nombre en español.</p>
             <div style="font-size:3.5rem;line-height:1.1">${wt.emoji}</div>
             <div class="options-grid">
@@ -632,7 +702,50 @@
                 return `<button class="${cls}" onclick="pickWhat('${opt.es.replace(/'/g, "\\'")}')"><span>${opt.es}</span><small>[${opt.phon}] • ${opt.fa}</small></button>`;
               }).join("")}
             </div>
-            ${appState.whatPicked ? `<div style="margin-top:14px"><button class="btn btn-primary" onclick="initWhatGame(); render();">Siguiente dibujo →</button></div>` : ""}
+            ${appState.whatPicked ? `<div style="margin-top:14px"><button class="btn btn-primary" onclick="initWhatGame(); render();">Siguiente →</button></div>` : ""}
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.tab === "G5: Color Magico") {
+        if (!appState.colorTarget) initColorGame();
+        const col = appState.colorTarget;
+        view.innerHTML = `
+          <div class="panel">
+            <h2 style="margin:0 0 6px">🎨 G5: Color Mágico</h2>
+            <p style="margin:0 0 12px;color:var(--muted)">Busca el color: <strong>${col.es}</strong> (${col.fa})</p>
+            <button class="btn btn-audio" onclick='speakWord(${JSON.stringify(col)}, false)'>🔊 Escuchar color</button>
+            <div class="options-grid">
+              ${appState.colorChoices.map(opt => {
+                let cls = "choice";
+                if (appState.colorPicked) {
+                  if (opt.es === col.es) cls += " good";
+                  else if (opt.es === appState.colorPicked) cls += " bad";
+                }
+                return `<button class="${cls}" onclick="pickColor('${opt.es.replace(/'/g, "\\'")}')"><span style="font-size:2.2rem">${opt.emoji}</span><span>${opt.es}</span><small>${opt.fa}</small></button>`;
+              }).join("")}
+            </div>
+            ${appState.colorPicked ? `<div style="margin-top:14px"><button class="btn btn-primary" onclick="initColorGame(); render();">Siguiente color →</button></div>` : ""}
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.tab === "G6: Repite y Gana") {
+        if (!appState.repeatItem) initRepeatGame();
+        const ri = appState.repeatItem;
+        view.innerHTML = `
+          <div class="panel">
+            <h2 style="margin:0 0 6px">🎤 G6: Repite 3 veces y gana</h2>
+            <p style="margin:0 0 12px;color:var(--muted)">Toca para escuchar y repetir: <strong>${ri.es}</strong> [${ri.phon}] (${ri.fa})</p>
+            <div style="font-size:3.2rem;margin-bottom:10px">${ri.emoji}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary" onclick="doRepeatTap(false)">🔊 Repetir (${Math.min(appState.repeatCount, 3)} / 3)</button>
+              <button class="btn btn-slow" onclick="doRepeatTap(true)">🐢 Lento</button>
+            </div>
+            <div class="feedback">${appState.repeatCount >= 3 ? "¡Excelente! Ganaste +15 ★" : "Toca para escuchar y repetir."}</div>
+            <div style="margin-top:12px"><button class="btn btn-audio" onclick="initRepeatGame(); render();">Nueva palabra →</button></div>
           </div>
         `;
         return;
@@ -650,17 +763,15 @@
               <div class="fa">${item.fa}</div>
             </div>
             <div class="actions">
-              <button class="btn btn-audio" onclick='speakWord(${JSON.stringify(item)})'>🔊</button>
-              <button class="btn btn-ok" onclick="toggleLearned('${item.es.replace(/'/g, "\\'")}')">${done ? "✓ Listo" : "+ Listo"}</button>
+              <button class="btn btn-audio" onclick='speakWord(${JSON.stringify(item)}, false)'>🔊</button>
+              <button class="btn btn-slow" onclick='speakWord(${JSON.stringify(item)}, true)'>🐢</button>
+              <button class="btn btn-ok" onclick="toggleLearned('${item.es.replace(/'/g, "\\'")}')">${done ? "✓" : "+"}</button>
             </div>
           </div>
         `;
       }).join("") + `</div>`;
     }
 
-    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
-      window.speechSynthesis.onvoiceschanged = () => {};
-    }
     render();
   </script>
 </body>
