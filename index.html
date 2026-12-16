@@ -9,9 +9,7 @@
       --bg: #f0f9ff;
       --card: #ffffff;
       --primary: #2563eb;
-      --secondary: #06b6d4;
       --ok: #16a34a;
-      --warn: #f59e0b;
       --err: #dc2626;
       --text: #0f172a;
       --muted: #475569;
@@ -26,7 +24,7 @@
       min-height: 100vh;
       padding: 14px;
     }
-    .app { max-width: 880px; margin: 0 auto; }
+    .app { max-width: 920px; margin: 0 auto; }
     header {
       background: var(--card);
       border: 2px solid var(--border);
@@ -62,7 +60,6 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.08s ease;
     }
     .btn:active { transform: scale(0.97); }
     .btn-audio { background: #dbeafe; color: #1e40af; }
@@ -78,10 +75,10 @@
       border: 2px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 10px 15px;
+      padding: 10px 14px;
       border-radius: 16px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -92,7 +89,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
       gap: 14px;
       margin-top: 12px;
     }
@@ -109,9 +106,9 @@
     }
     .card.done { border-color: #86efac; background: #f0fdf4; }
     .emoji { font-size: 2.5rem; line-height: 1.1; }
-    .es { font-size: 1.3rem; font-weight: 900; margin-top: 6px; color: #0f172a; }
-    .phon { font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
-    .fa { font-size: 0.96rem; color: var(--muted); margin-top: 4px; font-weight: 700; }
+    .es { font-size: 1.25rem; font-weight: 900; margin-top: 6px; color: #0f172a; }
+    .phon { font-size: 0.88rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .fa { font-size: 0.95rem; color: var(--muted); margin-top: 4px; font-weight: 700; }
     .actions { display: flex; gap: 8px; }
     .panel {
       background: var(--card);
@@ -153,7 +150,7 @@
       border-radius: 18px;
       border: 2px solid #93c5fd;
       background: #eff6ff;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 900;
       cursor: pointer;
       display: flex;
@@ -162,34 +159,19 @@
       justify-content: center;
       padding: 6px;
     }
-    .mem-card.open, .mem-card.matched {
-      background: #ffffff;
-      border-color: var(--primary);
-    }
-    .mem-card.matched {
-      background: #dcfce7;
-      border-color: var(--ok);
-    }
-    .stars-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .mem-card.open, .mem-card.matched { background: #ffffff; border-color: var(--primary); }
+    .mem-card.matched { background: #dcfce7; border-color: var(--ok); }
+    .stars-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .star-btn {
-      width: 66px;
-      height: 66px;
+      width: 64px;
+      height: 64px;
       border-radius: 20px;
       border: 2px solid #fcd34d;
       background: #fef9c3;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       cursor: pointer;
     }
-    .star-btn.picked {
-      background: #fde047;
-      border-color: #eab308;
-      transform: scale(1.05);
-    }
+    .star-btn.picked { background: #fde047; border-color: #eab308; transform: scale(1.05); }
     .feedback {
       margin-top: 14px;
       padding: 12px 14px;
@@ -217,7 +199,7 @@
     <header>
       <div class="brand">
         <h1>Español para Kian</h1>
-        <p>Aprendizaje divertido para niños de 5 años • Sin conexión</p>
+        <p>Contenido amplio sin servidor • Ideal para niños de 5 años</p>
       </div>
       <div class="stats">
         <span class="pill star" id="pointsPill">★ 0 Estrellas</span>
@@ -231,7 +213,7 @@
 
     <div class="footer-bar">
       <span id="audioLog">Sonido: Listo</span>
-      <span>Compatible con tabletas Huawei (sin GMS)</span>
+      <span>100% local / Offline • Sin conexión a servidor</span>
     </div>
   </div>
 
@@ -245,6 +227,13 @@
         { es: "Por favor", phon: "por fabor", fa: "لطفاً", emoji: "✨", audio: "audio/por_favor.mp3" },
         { es: "¡Adiós!", phon: "adyos", fa: "خداحافظ", emoji: "🙋", audio: "audio/adios.mp3" }
       ],
+      "Familia": [
+        { es: "La mamá", phon: "la mama", fa: "مامان", emoji: "👩", audio: "audio/mama.mp3" },
+        { es: "El papá", phon: "el papa", fa: "بابا", emoji: "👨", audio: "audio/papa.mp3" },
+        { es: "El hermano", phon: "el ermano", fa: "برادر", emoji: "👦", audio: "audio/hermano.mp3" },
+        { es: "La hermana", phon: "la ermana", fa: "خواهر", emoji: "👧", audio: "audio/hermana.mp3" },
+        { es: "El bebé", phon: "el bebe", fa: "نی‌نی", emoji: "👶", audio: "audio/bebe.mp3" }
+      ],
       "Números": [
         { es: "Uno", phon: "uno", fa: "یک (1)", emoji: "1️⃣", count: 1, audio: "audio/uno.mp3" },
         { es: "Dos", phon: "dos", fa: "دو (2)", emoji: "2️⃣", count: 2, audio: "audio/dos.mp3" },
@@ -256,17 +245,26 @@
         { es: "Rojo", phon: "rrojo", fa: "قرمز", emoji: "❤️", audio: "audio/rojo.mp3" },
         { es: "Azul", phon: "asul", fa: "آبی", emoji: "💙", audio: "audio/azul.mp3" },
         { es: "Verde", phon: "berde", fa: "سبز", emoji: "💚", audio: "audio/verde.mp3" },
-        { es: "Amarillo", phon: "amaryo", fa: "زرد", emoji: "💛", audio: "audio/amarillo.mp3" }
+        { es: "Amarillo", phon: "amaryo", fa: "زرد", emoji: "💛", audio: "audio/amarillo.mp3" },
+        { es: "Naranja", phon: "naranha", fa: "نارنجی", emoji: "🧡", audio: "audio/naranja.mp3" }
       ],
       "Animales": [
         { es: "El gato", phon: "el gato", fa: "گربه", emoji: "🐱", audio: "audio/gato.mp3" },
-        { es: "El perro", phon: "el perro", fa: "سگ", emoji: "��", audio: "audio/perro.mp3" },
+        { es: "El perro", phon: "el perro", fa: "سگ", emoji: "🐶", audio: "audio/perro.mp3" },
         { es: "El oso", phon: "el oso", fa: "خرس", emoji: "🐻", audio: "audio/oso.mp3" },
-        { es: "El pato", phon: "el pato", fa: "اردک", emoji: "🦆", audio: "audio/pato.mp3" }
+        { es: "El pato", phon: "el pato", fa: "اردک", emoji: "🦆", audio: "audio/pato.mp3" },
+        { es: "El león", phon: "el leon", fa: "شیر", emoji: "🦁", audio: "audio/leon.mp3" }
+      ],
+      "Comida": [
+        { es: "La manzana", phon: "la mansana", fa: "سیب", emoji: "🍎", audio: "audio/manzana.mp3" },
+        { es: "El plátano", phon: "el platano", fa: "موز", emoji: "🍌", audio: "audio/platano.mp3" },
+        { es: "El agua", phon: "el agwa", fa: "آب", emoji: "💧", audio: "audio/agua.mp3" },
+        { es: "El pan", phon: "el pan", fa: "نان", emoji: "🥖", audio: "audio/pan.mp3" }
       ],
       "Juego 1: Escucha": [],
       "Juego 2: Memoria": [],
-      "Juego 3: Contar": []
+      "Juego 3: Contar": [],
+      "Juego 4: ¿Qué es?": []
     };
 
     const appState = {
@@ -281,7 +279,10 @@
       memLock: false,
       countTarget: null,
       countPicked: 0,
-      countMsg: ""
+      countMsg: "",
+      whatTarget: null,
+      whatChoices: [],
+      whatPicked: null
     };
 
     let ctx = null;
@@ -438,8 +439,8 @@
         { key: "azul", label: "Azul", emoji: "💙" },
         { key: "gato", label: "El gato", emoji: "🐱" },
         { key: "perro", label: "El perro", emoji: "🐶" },
-        { key: "oso", label: "El oso", emoji: "🐻" },
-        { key: "pato", label: "El pato", emoji: "🦆" }
+        { key: "manzana", label: "La manzana", emoji: "🍎" },
+        { key: "platano", label: "El plátano", emoji: "��" }
       ];
       const deck = [...base, ...base]
         .map((c, idx) => ({ ...c, uid: idx, open: false, matched: false }))
@@ -501,6 +502,28 @@
       render();
     }
 
+    function initWhatGame() {
+      const pool = allItems();
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const distractors = pool.filter(x => x.es !== target.es).sort(() => Math.random() - 0.5).slice(0, 3);
+      appState.whatTarget = target;
+      appState.whatChoices = [target, ...distractors].sort(() => Math.random() - 0.5);
+      appState.whatPicked = null;
+    }
+
+    function pickWhat(es) {
+      if (appState.whatPicked) return;
+      appState.whatPicked = es;
+      if (es === appState.whatTarget.es) {
+        addStars(15);
+        sfxWin();
+        speakWord(appState.whatTarget);
+      } else {
+        sfxTryAgain();
+      }
+      render();
+    }
+
     function renderTabs() {
       const el = document.getElementById("tabs");
       el.innerHTML = "";
@@ -513,6 +536,7 @@
           if (name === "Juego 1: Escucha") initListenGame();
           if (name === "Juego 2: Memoria") initMemoryGame();
           if (name === "Juego 3: Contar") initCountGame();
+          if (name === "Juego 4: ¿Qué es?") initWhatGame();
           render();
         };
         el.appendChild(btn);
@@ -585,6 +609,30 @@
             </div>
             <div class="feedback">${appState.countMsg}</div>
             <div style="margin-top:12px"><button class="btn btn-primary" onclick="initCountGame(); render();">Nuevo número →</button></div>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.tab === "Juego 4: ¿Qué es?") {
+        if (!appState.whatTarget) initWhatGame();
+        const wt = appState.whatTarget;
+        view.innerHTML = `
+          <div class="panel">
+            <h2 style="margin:0 0 6px">🧩 ¿Qué dibujo es este?</h2>
+            <p style="margin:0 0 12px;color:var(--muted)">Mira el dibujo (${wt.fa}) y elige su nombre en español.</p>
+            <div style="font-size:3.5rem;line-height:1.1">${wt.emoji}</div>
+            <div class="options-grid">
+              ${appState.whatChoices.map(opt => {
+                let cls = "choice";
+                if (appState.whatPicked) {
+                  if (opt.es === wt.es) cls += " good";
+                  else if (opt.es === appState.whatPicked) cls += " bad";
+                }
+                return `<button class="${cls}" onclick="pickWhat('${opt.es.replace(/'/g, "\\'")}')"><span>${opt.es}</span><small>[${opt.phon}] • ${opt.fa}</small></button>`;
+              }).join("")}
+            </div>
+            ${appState.whatPicked ? `<div style="margin-top:14px"><button class="btn btn-primary" onclick="initWhatGame(); render();">Siguiente dibujo →</button></div>` : ""}
           </div>
         `;
         return;
